@@ -11,101 +11,170 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: var(--tg-theme-bg-color, #ffffff);
             color: var(--tg-theme-text-color, #000000);
-            padding: 16px;
+            padding: 16px 16px 85px 16px;
             margin: 0;
         }
-        h1 { font-size: 24px; margin: 0 0 12px 0; font-weight: 700; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        h1 { font-size: 24px; margin: 0; font-weight: 800; }
+        .badge { background: rgba(0, 122, 255, 0.12); color: #007aff; padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; }
         .search {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            border: none;
+            width: 100%; padding: 11px 14px; border-radius: 12px; border: none;
             background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
-            color: var(--tg-theme-text-color, #000000);
-            font-size: 15px;
-            margin-bottom: 12px;
-            outline: none;
+            color: var(--tg-theme-text-color, #000000); font-size: 15px; margin-bottom: 12px; outline: none;
         }
-        .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; }
+        .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; padding-bottom: 2px; }
         .tab {
             padding: 7px 14px; border-radius: 16px; border: none;
             background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
-            color: var(--tg-theme-text-color, #000000);
-            font-size: 13px; font-weight: 500; cursor: pointer;
+            color: var(--tg-theme-text-color, #000000); font-size: 13px; font-weight: 600; white-space: nowrap;
         }
-        .tab.active {
-            background-color: var(--tg-theme-button-color, #007aff);
-            color: var(--tg-theme-button-text-color, #ffffff);
-        }
+        .tab.active { background-color: var(--tg-theme-button-color, #007aff); color: var(--tg-theme-button-text-color, #ffffff); }
         .card {
             display: flex; align-items: center; justify-content: space-between;
-            padding: 12px; margin-bottom: 10px; border-radius: 14px;
+            padding: 12px; margin-bottom: 10px; border-radius: 16px;
             background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
         }
         .app-left { display: flex; align-items: center; gap: 12px; }
         .icon {
-            width: 48px; height: 48px; border-radius: 12px;
+            width: 52px; height: 52px; border-radius: 13px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 20px; color: #fff; flex-shrink: 0;
+            font-weight: 700; font-size: 22px; color: #fff; flex-shrink: 0;
         }
-        .info h3 { margin: 0 0 3px 0; font-size: 16px; }
-        .info p { margin: 0; font-size: 12px; opacity: 0.7; }
+        .info h3 { margin: 0 0 3px 0; font-size: 16px; font-weight: 600; }
+        .info p { margin: 0; font-size: 12px; opacity: 0.65; }
         .btn {
-            background-color: var(--tg-theme-button-color, #007aff);
-            color: var(--tg-theme-button-text-color, #ffffff);
+            background-color: rgba(0, 122, 255, 0.12); color: #007aff;
             border: none; padding: 8px 16px; border-radius: 18px;
-            font-weight: 600; text-decoration: none; font-size: 13px;
+            font-weight: 700; font-size: 13px; cursor: pointer;
         }
+        .nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background-color: var(--tg-theme-secondary-bg-color, #f8f8f8);
+            display: flex; justify-content: space-around; padding: 10px 0 18px 0;
+            border-top: 1px solid rgba(128,128,128,0.15);
+        }
+        .nav-item { text-align: center; font-size: 11px; opacity: 0.6; font-weight: 600; cursor: pointer; }
+        .nav-item.active { opacity: 1; color: #007aff; }
+        .nav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+        .modal-bg {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+            align-items: flex-end; z-index: 100;
+        }
+        .modal {
+            width: 100%; background: var(--tg-theme-bg-color, #ffffff);
+            border-radius: 20px 20px 0 0; padding: 20px; text-align: center;
+        }
+        .modal-btn {
+            display: block; width: 100%; padding: 14px; border-radius: 14px;
+            border: none; font-size: 15px; font-weight: 600; margin-top: 10px;
+            text-decoration: none; cursor: pointer;
+        }
+        .primary { background: #007aff; color: #fff; }
+        .secondary { background: var(--tg-theme-secondary-bg-color, #f2f2f7); color: var(--tg-theme-text-color, #000); }
+        .page { display: none; }
+        .page.active { display: block; }
+        .box { background: var(--tg-theme-secondary-bg-color, #f2f2f7); padding: 16px; border-radius: 16px; margin-bottom: 12px; }
     </style>
 </head>
 <body>
-    <h1>M-Store95</h1>
-    <input type="text" class="search" id="searchInput" placeholder="Поиск приложений..." oninput="filterApps()">
 
-    <div class="tabs">
-        <button class="tab active" onclick="filterCat('all', this)">Все</button>
-        <button class="tab" onclick="filterCat('bank', this)">Банки</button>
-        <button class="tab" onclick="filterCat('service', this)">Сервисы</button>
+    <div id="page-catalog" class="page active">
+        <div class="header">
+            <h1>M-Store95</h1>
+            <span class="badge">iOS / iPadOS</span>
+        </div>
+        <input type="text" class="search" id="searchInput" placeholder="Поиск банков, мессенджеров, сервисов..." oninput="filterApps()">
+
+        <div class="tabs">
+            <button class="tab active" onclick="filterCat('all', this)">Все</button>
+            <button class="tab" onclick="filterCat('bank', this)">Банки</button>
+            <button class="tab" onclick="filterCat('msg', this)">Мессенджеры</button>
+            <button class="tab" onclick="filterCat('service', this)">Сервисы</button>
+        </div>
+
+        <div id="appList">
+            <div class="card" data-cat="bank" data-name="сбербанк онлайн">
+                <div class="app-left">
+                    <div class="icon" style="background:#21a038">С</div>
+                    <div class="info"><h3>СберБанк Онлайн</h3><p>Банки • v15.8 • 240 МБ</p></div>
+                </div>
+                <button class="btn" onclick="openApp('СберБанк Онлайн', 'Оригинальный IPA-файл для установки без App Store.')">Установить</button>
+            </div>
+
+            <div class="card" data-cat="bank" data-name="т-банк тинькофф">
+                <div class="app-left">
+                    <div class="icon" style="background:#ffdd2d; color:#000">Т</div>
+                    <div class="info"><h3>Т-Банк</h3><p>Банки • v6.24 • 310 МБ</p></div>
+                </div>
+                <button class="btn" onclick="openApp('Т-Банк', 'Полная версия банковского приложения для iPhone.')">Установить</button>
+            </div>
+
+            <div class="card" data-cat="bank" data-name="альфа-банк">
+                <div class="app-left">
+                    <div class="icon" style="background:#ef3124">А</div>
+                    <div class="info"><h3>Альфа-Банк</h3><p>Банки • v14.2 • 280 МБ</p></div>
+                </div>
+                <button class="btn" onclick="openApp('Альфа-Банк', 'Актуальная версия для iOS 15 и выше.')">Установить</button>
+            </div>
+
+            <div class="card" data-cat="msg" data-name="whatsapp ватсап">
+                <div class="app-left">
+                    <div class="icon" style="background:#25D366">W</div>
+                    <div class="info"><h3>WhatsApp</h3><p>Мессенджеры • v24.20 • 140 МБ</p></div>
+                </div>
+                <button class="btn" onclick="openApp('WhatsApp', 'Мессенджер для звонков и сообщений.')">Установить</button>
+            </div>
+
+            <div class="card" data-cat="service" data-name="2гис карты">
+                <div class="app-left">
+                    <div class="icon" style="background:#19aa1e">2</div>
+                    <div class="info"><h3>2ГИС</h3><p>Сервисы • v6.10 • 190 МБ</p></div>
+                </div>
+                <button class="btn" onclick="openApp('2ГИС', 'Офлайн-карты и навигатор с пробками.')">Установить</button>
+            </div>
+        </div>
     </div>
 
-    <div id="appList">
-        <div class="card" data-cat="bank" data-name="сбербанк онлайн">
-            <div class="app-left">
-                <div class="icon" style="background:#21a038">С</div>
-                <div class="info"><h3>СберБанк Онлайн</h3><p>Банки • Версия 15.8</p></div>
-            </div>
-            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+    <div id="page-guide" class="page">
+        <h1>Подписка и установка</h1>
+        <div class="box">
+            <h3>1. Личный сертификат (как ProstoApp)</h3>
+            <p style="font-size:14px; opacity:0.8;">Установка любых приложений в 1 клик прямо на iPhone без компьютера. Работает 1 год без слётов.</p>
+            <a href="https://t.me" class="modal-btn primary" style="text-align:center;">Оформить сертификат</a>
         </div>
-
-        <div class="card" data-cat="bank" data-name="т-банк тинькофф">
-            <div class="app-left">
-                <div class="icon" style="background:#ffdd2d; color:#000">Т</div>
-                <div class="info"><h3>Т-Банк</h3><p>Банки • Версия 6.24</p></div>
-            </div>
-            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+        <div class="box">
+            <h3>2. Бесплатно через компьютер</h3>
+            <p style="font-size:14px; opacity:0.8;">Скачайте файл .IPA из нашего каталога и установите через программу Sideloadly или AltStore (переподпись каждые 7 дней).</p>
         </div>
+    </div>
 
-        <div class="card" data-cat="bank" data-name="альфа-банк">
-            <div class="app-left">
-                <div class="icon" style="background:#ef3124">А</div>
-                <div class="info"><h3>Альфа-Банк</h3><p>Банки • Версия 14.2</p></div>
-            </div>
-            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+    <div id="page-support" class="page">
+        <h1>Поддержка</h1>
+        <div class="box">
+            <h3>Нужна помощь с установкой?</h3>
+            <p style="font-size:14px; opacity:0.8;">Напишите менеджеру, чтобы оформить личный сертификат разработчика или запросить нужное приложение.</p>
+            <a href="https://t.me" class="modal-btn primary" style="text-align:center;">Написать менеджеру</a>
         </div>
+    </div>
 
-        <div class="card" data-cat="service" data-name="2гис карты">
-            <div class="app-left">
-                <div class="icon" style="background:#19aa1e">2</div>
-                <div class="info"><h3>2ГИС</h3><p>Сервисы • Версия 6.10</p></div>
-            </div>
-            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+    <div class="nav">
+        <div class="nav-item active" onclick="switchTab('catalog', this)"><span class="nav-icon">📱</span>Каталог</div>
+        <div class="nav-item" onclick="switchTab('guide', this)"><span class="nav-icon">⭐️</span>Подписка</div>
+        <div class="nav-item" onclick="switchTab('support', this)"><span class="nav-icon">💬</span>Поддержка</div>
+    </div>
+
+    <div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+        <div class="modal">
+            <h2 id="mTitle" style="margin:0 0 8px 0;">Приложение</h2>
+            <p id="mDesc" style="font-size:14px; opacity:0.7; margin:0 0 16px 0;">Описание</p>
+            <a href="https://t.me" id="btnCert" class="modal-btn primary">Установить в 1 клик (Сертификат)</a>
+            <a href="https://t.me" id="btnIpa" class="modal-btn secondary">Скачать файл .IPA (в канале)</a>
+            <button class="modal-btn" style="background:none; color:#888;" onclick="document.getElementById('modalBg').style.display='none'">Закрыть</button>
         </div>
     </div>
 
     <script>
-        if (window.Telegram && window.Telegram.WebApp) {
-            window.Telegram.WebApp.expand();
-        }
+        if (window.Telegram && window.Telegram.WebApp) { window.Telegram.WebApp.expand(); }
         let currentCat = 'all';
         function filterCat(cat, btn) {
             currentCat = cat;
@@ -114,13 +183,3 @@
             filterApps();
         }
         function filterApps() {
-            const q = document.getElementById('searchInput').value.toLowerCase();
-            document.querySelectorAll('.card').forEach(card => {
-                const matchCat = currentCat === 'all' || card.dataset.cat === currentCat;
-                const matchName = card.dataset.name.includes(q);
-                card.style.display = (matchCat && matchName) ? 'flex' : 'none';
-            });
-        }
-    </script>
-</body>
-</html>
