@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>M-Store95</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            padding: 16px;
+            margin: 0;
+        }
+        h1 { font-size: 24px; margin: 0 0 12px 0; font-weight: 700; }
+        .search {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: none;
+            background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
+            color: var(--tg-theme-text-color, #000000);
+            font-size: 15px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            margin-bottom: 16px;
+            padding-bottom: 4px;
+        }
+        .tab {
+            padding: 6px 14px;
+            border-radius: 16px;
+            background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
+            color: var(--tg-theme-text-color, #000000);
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .tab.active {
+            background-color: var(--tg-theme-button-color, #007aff);
+            color: var(--tg-theme-button-text-color, #ffffff);
+        }
+        .card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
+        }
+        .app-left { display: flex; align-items: center; gap: 12px; }
+        .icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 18px; color: #fff;
+        }
+        .info h3 { margin: 0 0 3px 0; font-size: 16px; }
+        .info p { margin: 0; font-size: 12px; opacity: 0.7; }
+        .btn {
+            background-color: var(--tg-theme-button-color, #007aff);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <h1>M-Store95</h1>
+    <input type="text" class="search" id="searchInput" placeholder="Поиск приложений..." oninput="filterApps()">
+    
+    <div class="tabs">
+        <button class="tab active" onclick="setCategory('all', this)">Все</button>
+        <button class="tab" onclick="setCategory('bank', this)">Банки</button>
+        <button class="tab" onclick="setCategory('service', this)">Сервисы</button>
+    </div>
+
+    <div id="appList"></div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        const apps = [
+            { name: "СберБанк Онлайн", category: "bank", catName: "Банки", ver: "15.8", color: "#21a038", letter: "С", link: "#" },
+            { name: "Т-Банк", category: "bank", catName: "Банки", ver: "6.24", color: "#ffdd2d", letter: "Т", link: "#" },
+            { name: "Альфа-Банк", category: "bank", catName: "Банки", ver: "14.2", color: "#ef3124", letter: "А", link: "#" },
+            { name: "2ГИС", category: "service", catName: "Сервисы", ver: "6.10", color: "#19aa1e", letter: "2", link: "#" }
+        ];
+
+        let currentCat = 'all';
+
+        function renderApps() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const list = document.getElementById('appList');
+            list.innerHTML = '';
+
+            apps.filter(app => {
+                const matchCat = currentCat === 'all' || app.category === currentCat;
+                const matchText = app.name.toLowerCase().includes(query);
+                return matchCat && matchText;
+            }).forEach(app => {
+                list.innerHTML += `
+                    <div class="card">
+                        <div class="app-left">
+                            <div class="icon" style="background:${app.color}">${app.letter}</div>
+                            <div class="info">
+                                <h3>${app.name}</h3>
+                                <p>${app.catName} • Версия ${app.ver}</p>
+                            </div>
+                        </div>
+                        <a href="${app.link}" class="btn">Скачать</a>
+                    </div>
+                `;
+            });
+        }
+
+        function setCategory(cat, btn) {
+            currentCat = cat;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            renderApps();
+        }
+
+        function filterApps() { renderApps(); }
+        renderApps();
+    </script>
+</body>
+</html>
