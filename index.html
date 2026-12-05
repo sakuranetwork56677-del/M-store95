@@ -26,117 +26,101 @@
             margin-bottom: 12px;
             outline: none;
         }
-        .tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            margin-bottom: 16px;
-            padding-bottom: 4px;
-        }
+        .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 16px; }
         .tab {
-            padding: 6px 14px;
-            border-radius: 16px;
+            padding: 7px 14px; border-radius: 16px; border: none;
             background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
             color: var(--tg-theme-text-color, #000000);
-            font-size: 13px;
-            font-weight: 500;
-            border: none;
-            white-space: nowrap;
-            cursor: pointer;
+            font-size: 13px; font-weight: 500; cursor: pointer;
         }
         .tab.active {
             background-color: var(--tg-theme-button-color, #007aff);
             color: var(--tg-theme-button-text-color, #ffffff);
         }
         .card {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px;
-            margin-bottom: 10px;
-            border-radius: 14px;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px; margin-bottom: 10px; border-radius: 14px;
             background-color: var(--tg-theme-secondary-bg-color, #f2f2f7);
         }
         .app-left { display: flex; align-items: center; gap: 12px; }
         .icon {
-            width: 48px; height: 48px;
-            border-radius: 12px;
+            width: 48px; height: 48px; border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 18px; color: #fff;
+            font-weight: 700; font-size: 20px; color: #fff; flex-shrink: 0;
         }
         .info h3 { margin: 0 0 3px 0; font-size: 16px; }
         .info p { margin: 0; font-size: 12px; opacity: 0.7; }
         .btn {
             background-color: var(--tg-theme-button-color, #007aff);
             color: var(--tg-theme-button-text-color, #ffffff);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 18px;
-            font-weight: 600;
-            text-decoration: none;
-            font-size: 13px;
+            border: none; padding: 8px 16px; border-radius: 18px;
+            font-weight: 600; text-decoration: none; font-size: 13px;
         }
     </style>
 </head>
 <body>
     <h1>M-Store95</h1>
     <input type="text" class="search" id="searchInput" placeholder="Поиск приложений..." oninput="filterApps()">
-    
+
     <div class="tabs">
-        <button class="tab active" onclick="setCategory('all', this)">Все</button>
-        <button class="tab" onclick="setCategory('bank', this)">Банки</button>
-        <button class="tab" onclick="setCategory('service', this)">Сервисы</button>
+        <button class="tab active" onclick="filterCat('all', this)">Все</button>
+        <button class="tab" onclick="filterCat('bank', this)">Банки</button>
+        <button class="tab" onclick="filterCat('service', this)">Сервисы</button>
     </div>
 
-    <div id="appList"></div>
+    <div id="appList">
+        <div class="card" data-cat="bank" data-name="сбербанк онлайн">
+            <div class="app-left">
+                <div class="icon" style="background:#21a038">С</div>
+                <div class="info"><h3>СберБанк Онлайн</h3><p>Банки • Версия 15.8</p></div>
+            </div>
+            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+        </div>
+
+        <div class="card" data-cat="bank" data-name="т-банк тинькофф">
+            <div class="app-left">
+                <div class="icon" style="background:#ffdd2d; color:#000">Т</div>
+                <div class="info"><h3>Т-Банк</h3><p>Банки • Версия 6.24</p></div>
+            </div>
+            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+        </div>
+
+        <div class="card" data-cat="bank" data-name="альфа-банк">
+            <div class="app-left">
+                <div class="icon" style="background:#ef3124">А</div>
+                <div class="info"><h3>Альфа-Банк</h3><p>Банки • Версия 14.2</p></div>
+            </div>
+            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+        </div>
+
+        <div class="card" data-cat="service" data-name="2гис карты">
+            <div class="app-left">
+                <div class="icon" style="background:#19aa1e">2</div>
+                <div class="info"><h3>2ГИС</h3><p>Сервисы • Версия 6.10</p></div>
+            </div>
+            <a href="#" class="btn" onclick="alert('Скоро добавим ссылку на установку!')">Скачать</a>
+        </div>
+    </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-
-        const apps = [
-            { name: "СберБанк Онлайн", category: "bank", catName: "Банки", ver: "15.8", color: "#21a038", letter: "С", link: "#" },
-            { name: "Т-Банк", category: "bank", catName: "Банки", ver: "6.24", color: "#ffdd2d", letter: "Т", link: "#" },
-            { name: "Альфа-Банк", category: "bank", catName: "Банки", ver: "14.2", color: "#ef3124", letter: "А", link: "#" },
-            { name: "2ГИС", category: "service", catName: "Сервисы", ver: "6.10", color: "#19aa1e", letter: "2", link: "#" }
-        ];
-
-        let currentCat = 'all';
-
-        function renderApps() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const list = document.getElementById('appList');
-            list.innerHTML = '';
-
-            apps.filter(app => {
-                const matchCat = currentCat === 'all' || app.category === currentCat;
-                const matchText = app.name.toLowerCase().includes(query);
-                return matchCat && matchText;
-            }).forEach(app => {
-                list.innerHTML += `
-                    <div class="card">
-                        <div class="app-left">
-                            <div class="icon" style="background:${app.color}">${app.letter}</div>
-                            <div class="info">
-                                <h3>${app.name}</h3>
-                                <p>${app.catName} • Версия ${app.ver}</p>
-                            </div>
-                        </div>
-                        <a href="${app.link}" class="btn">Скачать</a>
-                    </div>
-                `;
-            });
+        if (window.Telegram && window.Telegram.WebApp) {
+            window.Telegram.WebApp.expand();
         }
-
-        function setCategory(cat, btn) {
+        let currentCat = 'all';
+        function filterCat(cat, btn) {
             currentCat = cat;
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
             btn.classList.add('active');
-            renderApps();
+            filterApps();
         }
-
-        function filterApps() { renderApps(); }
-        renderApps();
+        function filterApps() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.card').forEach(card => {
+                const matchCat = currentCat === 'all' || card.dataset.cat === currentCat;
+                const matchName = card.dataset.name.includes(q);
+                card.style.display = (matchCat && matchName) ? 'flex' : 'none';
+            });
+        }
     </script>
 </body>
 </html>
