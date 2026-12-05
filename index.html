@@ -88,7 +88,49 @@ h1{font-size:24px;margin:0;font-weight:800}
 <button class="modal-btn secondary" onclick="closeModal()">Закрыть</button>
 </div>
 </div>
-qscript>
-const tg=window.Telegram.WebApp;tg.expand();
-const BOT_USERNAME="M95store_bot";
-let currentCat='all';
+<script>
+const tg = window.Telegram ? window.Telegram.WebApp : null;
+if (tg) tg.expand();
+const BOT_USERNAME = "M95store_bot";
+let currentCat = 'all';
+
+function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    filterApps();
+}
+function filterApps() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    document.querySelectorAll('.card').forEach(c => {
+        const mC = currentCat === 'all' || c.getAttribute('data-cat') === currentCat;
+        const mT = c.getAttribute('data-name').toLowerCase().includes(q);
+        c.style.display = mC && mT ? 'flex' : 'none';
+    });
+}
+function switchPage(pId, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+}
+function openApp(t, d) {
+    document.getElementById('mTitle').innerText = t;
+    document.getElementById('mDesc').innerText = d;
+    document.getElementById('mActionBtn').onclick = function() { orderBot("Хочу установить: " + t); };
+    document.getElementById('modalBg').style.display = 'flex';
+}
+function closeModal() {
+    document.getElementById('modalBg').style.display = 'none';
+}
+function orderBot(txt) {
+    const u = ["https", "://", "t.me", "/", BOT_USERNAME, "?text=", encodeURIComponent(txt)].join("");
+    if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(u);
+    } else {
+        window.open(u, '_blank');
+    }
+}
+</script>
+</body>
+</html>
