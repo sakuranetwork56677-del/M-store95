@@ -134,3 +134,67 @@ function orderBot(txt) {
 </script>
 </body>
 </html>
+{sec:"codes",n:"Telegram Premium",c:"code",sub:"от 1 590 ₽ • Подписка 3 / 6 / 12 мес",ico:"TG",bg:"#24A1DE",d:"Официальная подписка Telegram Premium без входа в аккаунт."},
+  {sec:"codes",n:"PlayStation Store",c:"code",sub:"от 740 ₽ • Карты пополнения",ico:"PS",bg:"#00439c",d:"Коды пополнения бумажника PlayStation (Турция, США, Польша)."},
+  {sec:"codes",n:"Roblox Gift Cards",c:"code",sub:"от 1 390 ₽ • Robux коды",ico:"RBX",bg:"#2c2c2e",d:"Официальные коды на пополнение Robux для любого аккаунта."},
+  {sec:"codes",n:"Steam Пополнение",c:"code",sub:"от 490 ₽ • Моментально по логину",ico:"STM",bg:"#171a21",d:"Быстрое пополнение баланса Steam (РФ, Казахстан, СНГ)."},
+  {sec:"codes",n:"ChatGPT Plus",c:"code",sub:"от 2 190 ₽ • Подписка на 1 месяц",ico:"AI",bg:"#10a37f",d:"Оформление подписки ChatGPT Plus на ваш аккаунт."}
+];
+
+function setSection(sec) {
+    currentSection = sec;
+    document.getElementById('segApps').classList.toggle('active', sec === 'apps');
+    document.getElementById('segCodes').classList.toggle('active', sec === 'codes');
+    document.getElementById('catTabs').style.display = (sec === 'apps') ? 'flex' : 'none';
+    renderCatalog();
+}
+
+function setCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    renderCatalog();
+}
+
+function renderCatalog() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const list = document.getElementById('appList');
+    const filtered = DATA.filter(item => {
+        if (item.sec !== currentSection) return false;
+        if (currentSection === 'apps' && currentCat !== 'all' && item.c !== currentCat) return false;
+        return item.n.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q);
+    });
+    list.innerHTML = filtered.map(a => `<div class="card" onclick="openApp('${a.n}','${a.d}')"> <div class="app-left"> <div class="icon" style="background:${a.bg};color:${a.tc||'#fff'}">${a.ico}</div> <div class="info"><h3>${a.n}</h3><p>${a.sub}</p></div> </div> <div class="arrow">›</div> </div>`).join('');
+}
+
+function switchPage(pId, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pId).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function openApp(t, d) {
+    document.getElementById('mTitle').innerText = t;
+    document.getElementById('mDesc').innerText = d;
+    document.getElementById('mActionBtn').onclick = function() { orderBot("Здравствуйте! Интересует: " + t); };
+    document.getElementById('modalBg').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('modalBg').style.display = 'none';
+}
+
+function orderBot(txt) {
+    const u = ["https", "://", "t.me", "/", BOT_USERNAME, "?text=", encodeURIComponent(txt)].join("");
+    if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(u);
+    } else {
+        window.open(u, '_blank');
+    }
+}
+
+renderCatalog();
+</script>
+</body>
+</html>
