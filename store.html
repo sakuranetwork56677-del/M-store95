@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>M-Store95</title>
+<script>document.write('<scr'+'ipt src="' + ['https', '://', 'telegram.org', '/js/telegram-web-app.js'].join('') + '"></scr'+'ipt>');</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;color:#fff;padding:14px 16px 85px;margin:0}
+.seg{display:flex;background:#1c1c1e;border-radius:24px;padding:4px;margin-bottom:12px}
+.seg-btn{flex:1;padding:10px;border:none;border-radius:20px;background:transparent;color:#8e8e93;font-size:14px;font-weight:700;cursor:pointer}
+.seg-btn.active{background:#fff;color:#000}
+.search{width:100%;padding:12px;border-radius:14px;border:none;background:#1c1c1e;color:#fff;font-size:15px;margin-bottom:12px;outline:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:7px 14px;border-radius:16px;border:none;background:#1c1c1e;color:#aeaeb2;font-size:13px;font-weight:600;white-space:nowrap}
+.tab.active{background:#30d158;color:#000}
+.card{display:flex;align-items:center;justify-content:space-between;padding:14px;margin-bottom:10px;border-radius:18px;background:#1c1c1e}
+.app-left{display:flex;align-items:center;gap:14px}
+.icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;flex-shrink:0}
+.info h3{margin:0 0 4px;font-size:16px}
+.info p{margin:0;font-size:13px;color:#8e8e93}
+.arrow{color:#636366;font-size:18px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#121214;display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid #2c2c2e}
+.nav-item{text-align:center;font-size:11px;color:#8e8e93;font-weight:600;flex:1}
+.nav-item.active{color:#30d158}
+.nav-icon{font-size:20px;display:block;margin-bottom:2px}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:flex-end;z-index:100}
+.modal{width:100%;background:#1c1c1e;border-radius:24px 24px 0 0;padding:24px 20px 30px;text-align:center}
+.modal-btn{display:block;width:100%;padding:14px;border-radius:16px;border:none;font-size:15px;font-weight:700;margin-top:10px}
+.primary{background:#30d158;color:#000}
+.secondary{background:#2c2c2e;color:#fff}
+.page{display:none}
+.page.active{display:block}
+.box{background:#1c1c1e;padding:16px;border-radius:18px;margin-bottom:12px}
+.price{font-size:20px;font-weight:800;color:#30d158;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="page-catalog" class="page active">
+<div class="seg">
+<button class="seg-btn active" id="segApps" onclick="setSec('apps')">Приложения</button>
+<button class="seg-btn" id="segCodes" onclick="setSec('codes')">Коды и подписки</button>
+</div>
+<input type="text" class="search" id="q" placeholder="Поиск по каталогу..." oninput="render()">
+<div class="tabs" id="tabs">
+<button class="tab active" onclick="setCat('all',this)">Все</button>
+<button class="tab" onclick="setCat('bank',this)">Банки</button>
+<button class="tab" onclick="setCat('msg',this)">Соцсети</button>
+<button class="tab" onclick="setCat('vpn',this)">VPN</button>
+<button class="tab" onclick="setCat('game',this)">Игры</button>
+</div>
+<div id="list"></div>
+</div>
+<div id="page-certs" class="page">
+<h2>Сертификаты iOS</h2>
+<div class="box"><h3>Личный сертификат (1 год)</h3><p style="color:#aeaeb2;font-size:13px">Выпуск под UDID вашего iPhone. Любые приложения без слётов.</p><div class="price">990 ₽</div><button class="modal-btn primary" onclick="go('Сертификат Стандарт 990 ₽')">Купить в боте</button></div>
+<div class="box"><h3>VIP сертификат (Моментально)</h3><p style="color:#aeaeb2;font-size:13px">Без ожидания 72 часов от Apple. Установка сразу после оплаты.</p><div class="price">1 490 ₽</div><button class="modal-btn primary" onclick="go('VIP сертификат 1490 ₽')">Купить в боте</button></div>
+</div>
+<div id="page-help" class="page">
+<h2>Помощь и заказы</h2>
+<div class="box"><h3>Как установить?</h3><p style="color:#aeaeb2;font-size:13px">Выберите приложение или код в каталоге, нажмите «Оформить в боте» и следуйте инструкции.</p></div>
+<div class="box"><h3>Поддержка 24/7</h3><p style="color:#aeaeb2;font-size:13px">Не нашли нужную программу или игру? Напишите нам в бот.</p><button class="modal-btn primary" onclick="go('Нужна помощь менеджера')">Написать в бот</button></div>
+</div>
+<div class="nav">
+<div class="nav-item active" onclick="tab('catalog',this)"><span class="nav-icon">⊞</span>Каталог</div>
+<div class="nav-item" onclick="tab('certs',this)"><span class="nav-icon">🔑</span>Сертификаты</div>
+<div class="nav-item" onclick="tab('help',this)"><span class="nav-icon">👤</span>Помощь</div>
+</div>
+<div class="modal-bg" id="mBg" onclick="this.style.display='none'">
+<div class="modal" onclick="event.stopPropagation()">
+<h2 id="mT" style="margin:0 0 8px"></h2>
+<p id="mD" style="color:#aeaeb2;font-size:14px;margin:0 0 18px"></p>
+<button class="modal-btn primary" id="mB">Оформить в боте</button>
+<button class="modal-btn secondary" onclick="document.getElementById('mBg').style.display='none'">Закрыть</button>
+</div>
+</div>
+<script>
+const tg=window.Telegram?window.Telegram.WebApp:null;
+if(tg){tg.expand();tg.setHeaderColor('#0d0d0f');tg.setBackgroundColor('#0d0d0f');}
+let sec='apps',cat='all';
+const DB=[
+{s:'apps',n:'СберБанк Онлайн',c:'bank',sub:'Банки • Бесплатно по сертификату',i:'С',bg:'#21a038',d:'Оригинальный Сбер для iOS. Работают переводы и СБП.'},
+{s:'apps',n:'Т-Банк',c:'bank',sub:'Банки • Бесплатно по сертификату',i:'Т',bg:'#ffdd2d',tc:'#000',d:'Полная версия банковского приложения для iPhone.'},
+{s:'apps',n:'Альфа-Банк',c:'bank',sub:'Банки • Бесплатно по сертификату',i:'А',bg:'#ef3124',d:'Мобильный банк Альфа для iOS 15+.'},
+{s:'apps',n:'ВТБ Онлайн',c:'bank',sub:'Банки • Бесплатно по сертификату',i:'В',bg:'#002882',d:'Оригинальное приложение ВТБ без ограничений.'},
+{s:'apps',n:'Газпромбанк',c:'bank',sub:'Банки • Бесплатно по сертификату',i:'Г',bg:'#1c3f95',d:'Мобильный банк ГПБ для iOS.'},
+{s:'apps',n:'Макс (MAX)',c:'msg',sub:'Мессенджеры • Новинка',i:'M',bg:'#0066ff',d:'Быстрый мессенджер для общения и звонков.'},
+{s:'apps',n:'Telegram (Swiftgram)',c:'msg',sub:'Соцсети • Расширенный клиент',i:'TG',bg:'#24A1DE',d:'Альтернативный клиент Telegram без ограничений.'},
+{s:'apps',n:'TikTok (Мод + Регион)',c:'msg',sub:'Соцсети • Новые видео и эфиры',i:'TT',bg:'#2c2c2e',d:'Работает без вытаскивания SIM-карты.'},
+{s:'apps',n:'ВКонтакте',c:'msg',sub:'Соцсети • Оригинал',i:'VK',bg:'#0077ff',d:'Полная версия ВК для iOS.'},
+{s:'apps',n:'AmneziaVPN',c:'vpn',sub:'VPN • Современные протоколы',i:'AMZ',bg:'#6c5ce7',d:'Надёжный VPN-клиент для обхода блокировок.'},
+{s:'apps',n:'Streisand',c:'vpn',sub:'VPN • VLESS / Reality',i:'STR',bg:'#0984e3',d:'Быстрый VPN-клиент для iPhone.'},
+{s:'apps',n:'2ГИС',c:'bank',sub:'Сервисы • Карты и навигатор',i:'2ГИС',bg:'#19b000',d:'Подробные карты и навигатор.'},
+{s:'apps',n:'Brawl Stars',c:'game',sub:'Игры • Оригинал iOS',i:'BS',bg:'#f39c12',d:'Актуальная версия Brawl Stars для iPhone.'},
+{s:'apps',n:'Minecraft',c:'game',sub:'Игры • Полная версия',i:'MC',bg:'#27ae60',d:'Полная версия Minecraft для iOS.'},
+{s:'apps',n:'Standoff 2',c:'game',sub:'Игры • Шутер',i:'SO2',bg:'#c0392b',d:'Командный шутер для iOS.'},
+{s:'codes',n:'Apple Gift Cards',c:'code',sub:'от 940 ₽ • Пополнение App Store',i:'',bg:'#2c2c2e',d:'Подарочные карты Apple (РФ / США / Турция).'},
+{s:'codes',n:'Telegram Premium',c:'code',sub:'от 1 590 ₽ • 3 / 6 / 12 мес',i:'TG',bg:'#24A1DE',d:'Подписка Telegram Premium без входа в аккаунт.'},
+{s:'codes',n:'PlayStation Store',c:'code',sub:'от 740 ₽ • Карты пополнения',i:'PS',bg:'#00439c',d:'Коды пополнения PS Store (Турция, США).'},
+{s:'codes',n:'Roblox Gift Cards',c:'code',sub:'от 1 390 ₽ • Robux коды',i:'RBX',bg:'#2c2c2e',d:'Коды на пополнение Robux.'},
+{s:'codes',n:'Steam Пополнение',c:'code',sub:'от 490 ₽ • Моментально',i:'STM',bg:'#171a21',d:'Пополнение баланса Steam по логину.'}
+];
+function setSec(s){sec=s;document.getElementById('segApps').classList.toggle('active',s==='apps');document.getElementById('segCodes').classList.toggle('active',s==='codes');document.getElementById('tabs').style.display=s==='apps'?'flex':'none';render();}
+function setCat(c,b){cat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');render();}
+function render(){const q=document.getElementById('q').value.toLowerCase();document.getElementById('list').innerHTML=DB.filter(x=>x.s===sec&&(sec!=='apps'||cat==='all'||x.c===cat)&&x.n.toLowerCase().includes(q)).map(x=>'<div class="card" onclick="openM(\''+x.n+'\',\''+x.d+'\')"><div class="app-left"><div class="icon" style="background:'+x.bg+';color:'+(x.tc||'#fff')+'">'+x.i+'</div><div class="info"><h3>'+x.n+'</h3><p>'+x.sub+'</p></div></div><div class="arrow">›</div></div>').join('');}
+function tab(p,el){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+function openM(t,d){document.getElementById('mT').innerText=t;document.getElementById('mD').innerText=d;document.getElementById('mB').onclick=()=>go('Интересует: '+t);document.getElementById('mBg').style.display='flex';}
+function go(t){const u=['https','://','t.me','/','M95store_bot','?text=',encodeURIComponent(t)].join('');tg&&tg.openTelegramLink?tg.openTelegramLink(u):window.open(u,'_blank');}
+render();
+</script>
+</body>
+</html>
