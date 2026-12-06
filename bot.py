@@ -12,7 +12,7 @@ CLOUDTIPS_URL = "https://pay.cloudtips.ru/p/4f7a01bd"
 WEBAPP_URL = "https://github.io"
 
 logging.basicConfig(level=logging.INFO)
-bot = Bot(token=BOT_TOKEN).strip()
+bot = bot = Bot(token=BOT_TOKEN.strip()).
 dp = Dispatcher()
 
 def main_kb():
