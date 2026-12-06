@@ -2,82 +2,61 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>M-Store95</title>
-<script>document.write('<scr'+'ipt src="https://telegram.org"></scr'+'ipt>');</script>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;color:#fff;padding:12px 14px 85px;margin:0}
+body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:12px 14px 85px;margin:0}
 .seg{display:flex;background:#1c1c1e;border-radius:24px;padding:4px;margin-bottom:12px}
 .seg-btn{flex:1;padding:10px;border:none;border-radius:20px;background:transparent;color:#8e8e93;font-size:14px;font-weight:700}
 .seg-btn.active{background:#fff;color:#000}
 .banner{background:linear-gradient(135deg,#1d5c32,#28a745);border-radius:16px;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px}
-.banner-icon{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.banner h4{margin:0 0 3px;font-size:14px}
-.banner p{margin:0;font-size:12px;color:#d4f5dd}
+.b-ico{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .search{width:100%;padding:11px 14px;border-radius:14px;border:none;background:#1c1c1e;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
-.bundle{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:18px;padding:14px;margin-bottom:14px;transition:.2s}
+.bundle{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:18px;padding:14px;margin-bottom:14px}
 .bundle.on{border-color:#30d158;background:#142419}
-.b-top{display:flex;justify-content:space-between;align-items:flex-start}
-.b-tag{font-size:10px;color:#8e8e93;text-transform:uppercase;letter-spacing:.5px}
-.b-title{font-size:16px;font-weight:700;margin:2px 0 10px}
-.b-badge{background:#1b3b24;color:#30d158;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:700}
-.b-slots{display:flex;gap:8px;align-items:center}
-.slot{width:36px;height:36px;border-radius:10px;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#8e8e93;overflow:hidden}
-.slot.filled{color:#fff}
-.b-price{margin-left:auto;text-align:right}
-.b-old{font-size:12px;color:#8e8e93;text-decoration:line-through;display:block}
-.b-cur{font-size:18px;font-weight:800;color:#fff}
-.b-hint{font-size:12px;color:#8e8e93;margin-top:8px}
+.slots{display:flex;gap:8px;align-items:center;margin-top:8px}
+.slot{width:34px;height:34px;border-radius:10px;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8e8e93}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:7px 14px;border-radius:16px;border:none;background:#1c1c1e;color:#aeaeb2;font-size:13px;font-weight:600;white-space:nowrap}
 .tab.active{background:#fff;color:#000}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
-.g-item{text-align:center;position:relative;cursor:pointer}
-.g-icon{width:100%;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:6px;position:relative}
-.g-check{position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:#30d158;color:#000;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.g-name{font-size:11px;color:#e5e5ea;line-height:1.2;word-break:break-word}
+.g-item{text-align:center}
+.g-icon{width:100%;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:6px;position:relative}
+.g-chk{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#30d158;color:#000;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.g-name{font-size:11px;color:#e5e5ea;line-height:1.2}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#121214;display:flex;justify-content:space-around;padding:9px 0 18px;border-top:1px solid #2c2c2e;z-index:50}
-.nav-item{text-align:center;font-size:10px;color:#8e8e93;font-weight:600;flex:1;cursor:pointer}
+.nav-item{text-align:center;font-size:10px;color:#8e8e93;flex:1}
 .nav-item.active{color:#30d158}
-.nav-icon{font-size:19px;display:block;margin-bottom:2px}
-.page{display:none}
-.page.active{display:block}
-.checkout{display:none;position:fixed;inset:0;background:#0d0d0f;z-index:100;padding:16px;overflow-y:auto}
-.c-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.c-close{width:34px;height:34px;border-radius:50%;background:#1c1c1e;border:none;color:#fff;font-size:18px}
-.c-card{background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:10px}
-.c-card h4{margin:0 0 4px;font-size:14px}
-.c-card p{margin:0;font-size:12px;color:#8e8e93;line-height:1.4}
-.c-warn{background:#241c11;border:1px solid #4a3518;color:#f5a623}
-.c-total{display:flex;justify-content:space-between;align-items:center;background:#1c1c1e;border-radius:16px;padding:16px;margin:14px 0}
-.c-btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800;cursor:pointer}
-.b-bar{display:none;position:fixed;bottom:70px;left:14px;right:14px;background:#30d158;color:#000;padding:14px;border-radius:16px;font-weight:800;text-align:center;z-index:60;box-shadow:0 6px 20px rgba(48,209,88,.35)}
+.page{display:none}.page.active{display:block}
+.chk{display:none;position:fixed;inset:0;background:#0d0d0f;z-index:100;padding:16px;overflow-y:auto}
+.card{background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:10px}
+.btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800}
+.b-bar{display:none;position:fixed;bottom:70px;left:14px;right:14px;background:#30d158;color:#000;padding:14px;border-radius:16px;font-weight:800;text-align:center;z-index:60}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.mini{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
 </style>
 </head>
 <body>
-
-<div id="page-catalog" class="page active">
+<div id="p-cat" class="page active">
   <div class="seg">
-    <button class="seg-btn" id="segCodes" onclick="setSec('codes')">Коды</button>
-    <button class="seg-btn active" id="segApps" onclick="setSec('apps')">Приложения</button>
+    <button class="seg-btn" id="sC" onclick="setSec('codes')">Коды</button>
+    <button class="seg-btn active" id="sA" onclick="setSec('apps')">Приложения</button>
   </div>
-  <div class="banner" onclick="openGuide()">
-    <div class="banner-icon">▶</div>
-    <div><h4>Как установить приложение</h4><p>Вход только в «Контент и покупки», iCloud не трогаем</p></div>
+  <div class="banner" onclick="alert('Вход строго через App Store -> Контент и покупки. Из iCloud выходить НЕ нужно!')">
+    <div class="b-ico">▶</div>
+    <div><b style="font-size:14px">Как установить приложение</b><div style="font-size:12px;color:#d4f5dd">Вход только в «Контент и покупки», iCloud не трогаем</div></div>
   </div>
   <input type="text" class="search" id="q" placeholder="🔍 Найти приложение" oninput="render()">
-  <div class="bundle" id="bundleBox" onclick="toggleBundle()">
-    <div class="b-top">
-      <div><div class="b-tag">СОБЕРИ НАБОР</div><div class="b-title">5 любых приложений</div></div>
-      <div class="b-badge">-50%</div>
-    </div>
-    <div class="b-slots">
+  <div class="bundle" id="bBox" onclick="togB()">
+    <div style="display:flex;justify-content:space-between"><div><div style="font-size:10px;color:#8e8e93">СОБЕРИ НАБОР</div><b style="font-size:16px">5 любых приложений</b></div><span style="background:#1b3b24;color:#30d158;padding:3px 8px;border-radius:8px;font-size:12px;font-weight:700">-50%</span></div>
+    <div class="slots">
       <div class="slot" id="sl0">+</div><div class="slot" id="sl1">+</div><div class="slot" id="sl2">+</div><div class="slot" id="sl3">+</div><div class="slot" id="sl4">+</div>
-      <div class="b-price"><span class="b-old" id="bOld">3 950 ₽</span><span class="b-cur" id="bCur">1 990 ₽</span></div>
+      <div style="margin-left:auto;text-align:right"><div style="font-size:12px;color:#8e8e93;text-decoration:line-through" id="bOld"></div><b style="font-size:18px" id="bCur"></b></div>
     </div>
-    <div class="b-hint" id="bHint">● Нажми, чтобы включить</div>
+    <div style="font-size:12px;color:#8e8e93;margin-top:8px" id="bHint">● Нажми, чтобы включить</div>
   </div>
   <div class="tabs" id="tabs">
     <button class="tab active" onclick="setCat('all',this)">Все</button>
@@ -88,44 +67,35 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
   </div>
   <div class="grid" id="grid"></div>
 </div>
-
-<div id="page-orders" class="page"><h2>Мои заказы</h2><div class="c-card"><p>После оплаты заказа аккаунт и инструкция придут вам в чат с ботом.</p></div></div>
-<div id="page-ref" class="page"><h2>Реферальная программа</h2><div class="c-card"><h4>Приглашай друзей</h4><p>Делитесь ссылкой на @M95store_bot и получайте бонусы.</p></div></div>
-<div id="page-profile" class="page"><h2>Профиль</h2><div class="c-card"><h4>Поддержка M-Store95</h4><p>Нужна помощь? Напишите нам в бот.</p><button class="c-btn" style="margin-top:12px" onclick="go('Support')">Написать в поддержку</button></div></div>
-
-<div class="b-bar" id="bBar" onclick="openBundleCheckout()">Оформить набор</div>
-
+<div id="p-ord" class="page"><h2>Мои заказы</h2><div class="card"><p style="color:#8e8e93;margin:0">Данные для входа в App Store придут в чат с ботом сразу после оплаты.</p></div></div>
+<div id="p-ref" class="page"><h2>Рефералы</h2><div class="card"><p style="color:#8e8e93;margin:0">Приглашайте друзей в @M95store_bot и получайте бонусы.</p></div></div>
+<div id="p-prof" class="page"><h2>Профиль</h2><div class="card"><p style="color:#8e8e93;margin:0 0 12px">Нужна помощь с установкой?</p><button class="btn" onclick="go('Support')">Написать в поддержку</button></div></div>
+<div class="b-bar" id="bBar" onclick="openB()"></div>
 <div class="nav">
-  <div class="nav-item active" onclick="tab('catalog',this)"><span class="nav-icon">⊞</span>Каталог</div>
-  <div class="nav-item" onclick="tab('orders',this)"><span class="nav-icon">🧾</span>Заказы</div>
-  <div class="nav-item" onclick="tab('ref',this)"><span class="nav-icon">🎁</span>Рефералы</div>
-  <div class="nav-item" onclick="tab('profile',this)"><span class="nav-icon">👤</span>Профиль</div>
+  <div class="nav-item active" onclick="tab('cat',this)">⊞<br>Каталог</div>
+  <div class="nav-item" onclick="tab('ord',this)">🧾<br>Заказы</div>
+  <div class="nav-item" onclick="tab('ref',this)">🎁<br>Рефералы</div>
+  <div class="nav-item" onclick="tab('prof',this)">👤<br>Профиль</div>
 </div>
-
-<div class="checkout" id="chk">
-  <div class="c-head">
-    <div><div style="font-size:11px;color:#30d158;font-weight:700">ПРИЛОЖЕНИЯ ДЛЯ IPHONE</div><h2 id="cTitle" style="margin:2px 0 0">1 приложение</h2></div>
-    <button class="c-close" onclick="closeChk()">✕</button>
+<div class="chk" id="chk">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <div><div style="font-size:11px;color:#30d158;font-weight:700">M-STORE95</div><h2 id="cT" style="margin:2px 0 0"></h2></div>
+    <button onclick="document.getElementById('chk').style.display='none'" style="width:34px;height:34px;border-radius:50%;background:#1c1c1e;border:none;color:#fff;font-size:18px">✕</button>
   </div>
-  <div class="c-card"><h4>📱 Нужна iOS 16.0 или новее</h4><p>Вход выполняется строго через «Контент и покупки» в App Store.</p></div>
-  <div class="c-card c-warn"><h4>⚠️ Важно перед оплатой</h4><p id="cNote">После оплаты вы получите логин и пароль от общего аккаунта App Store. Из личного iCloud выходить не нужно.</p></div>
-  <div class="c-card" id="cItems"></div>
-  <div class="c-total">
-    <div><div style="font-size:12px;color:#8e8e93" id="cSub">1 приложение</div><div style="font-size:16px;font-weight:700">К оплате</div></div>
-    <div style="font-size:26px;font-weight:800" id="cSum">790 ₽</div>
-  </div>
-  <button class="c-btn" id="cPayBtn">Оплатить 790 ₽ →</button>
+  <div class="card"><b>📱 Нужна iOS 16.0 или новее</b><p style="font-size:12px;color:#8e8e93;margin:4px 0 0">Вход строго через «Контент и покупки» в App Store.</p></div>
+  <div class="card" style="background:#241c11;border:1px solid #4a3518;color:#f5a623"><b>⚠️ Важно перед оплатой</b><p id="cN" style="font-size:12px;margin:4px 0 0"></p></div>
+  <div class="card" id="cIt"></div>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:12px;color:#8e8e93" id="cSub"></div><b>К оплате</b></div><b style="font-size:24px" id="cSum"></b></div>
+  <button class="btn" id="cBtn"></button>
 </div>
-
 <script>
 const PRICES = { oneApp: 790, bundle5: 1990, oldBundle: 3950 };
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if(tg){ tg.expand(); tg.setHeaderColor('#0d0d0f'); tg.setBackgroundColor('#0d0d0f'); }
 document.getElementById('bOld').innerText = PRICES.oldBundle + ' ₽';
 document.getElementById('bCur').innerText = PRICES.bundle5 + ' ₽';
-
-let sec = 'apps', cat = 'all', bundleMode = false, picked = [];
-const DB = [
+let sec='apps', cat='all', bMode=false, picked=[];
+const DB=[
   {s:'apps',n:'Макс',id:'Max',c:'msg',i:'M',bg:'#ff2d55',note:'Истории в этой версии могут не работать.'},
   {s:'apps',n:'ВКонтакте',id:'VK',c:'msg',i:'VK',bg:'#0077ff'},
   {s:'apps',n:'Сбербанк',id:'Sber',c:'bank',i:'С',bg:'#21a038'},
@@ -143,3 +113,33 @@ const DB = [
   {s:'apps',n:'Wildberries',id:'WB',c:'srv',i:'WB',bg:'#cb11ab'},
   {s:'apps',n:'Россельхоз',id:'RSHB',c:'bank',i:'РСХБ',bg:'#2e7d32'},
   {s:'codes',n:'Apple 1000₽',id:'Apple1000',c:'code',i:'',bg:'#2c2c2e',p:1190},
+  {s:'codes',n:'TG Premium',id:'TGPremium',c:'code',i:'TG',bg:'#24A1DE',p:1590},
+  {s:'codes',n:'PS Store',id:'PSStore',c:'code',i:'PS',bg:'#00439c',p:990},
+  {s:'codes',n:'Steam 500₽',id:'Steam500',c:'code',i:'STM',bg:'#171a21',p:650}
+];
+function setSec(s){
+  sec=s;
+  document.getElementById('sA').classList.toggle('active',s==='apps');
+  document.getElementById('sC').classList.toggle('active',s==='codes');
+  document.getElementById('bBox').style.display=s==='apps'?'block':'none';
+  document.getElementById('tabs').style.display=s==='apps'?'flex':'none';
+  render();
+}
+function setCat(c,b){
+  cat=c;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  b.classList.add('active');
+  render();
+}
+function togB(){
+  bMode=!bMode;
+  picked=[];
+  document.getElementById('bBox').classList.toggle('on',bMode);
+  document.getElementById('bHint').innerText=bMode?'● Выбери до 5 приложений ниже':'● Нажми, чтобы включить';
+  updS();
+  render();
+}
+function updS(){
+  for(let k=0;k<5;k++){
+    const e=document.getElementById('sl'+k);
+    if(picked[k]){e.innerText=picked[k].i;e.style.
