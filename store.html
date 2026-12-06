@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>M-Store95</title>
-<script src="https://telegram.org"></script>
+<script>document.write('<scr'+'ipt src="https://telegram.org"></scr'+'ipt>');</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;color:#fff;padding:12px 14px 85px;margin:0}
@@ -63,39 +63,22 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
     <button class="seg-btn" id="segCodes" onclick="setSec('codes')">Коды</button>
     <button class="seg-btn active" id="segApps" onclick="setSec('apps')">Приложения</button>
   </div>
-
-  <div class="banner" id="guideBanner" onclick="openGuide()">
+  <div class="banner" onclick="openGuide()">
     <div class="banner-icon">▶</div>
-    <div>
-      <h4>Как установить приложение</h4>
-      <p>Вход только в «Контент и покупки», iCloud не трогаем</p>
-    </div>
+    <div><h4>Как установить приложение</h4><p>Вход только в «Контент и покупки», iCloud не трогаем</p></div>
   </div>
-
   <input type="text" class="search" id="q" placeholder="🔍 Найти приложение" oninput="render()">
-
   <div class="bundle" id="bundleBox" onclick="toggleBundle()">
     <div class="b-top">
-      <div>
-        <div class="b-tag">СОБЕРИ НАБОР</div>
-        <div class="b-title">5 любых приложений</div>
-      </div>
-      <div class="b-badge" id="bSale">-50%</div>
+      <div><div class="b-tag">СОБЕРИ НАБОР</div><div class="b-title">5 любых приложений</div></div>
+      <div class="b-badge">-50%</div>
     </div>
     <div class="b-slots">
-      <div class="slot" id="sl0">+</div>
-      <div class="slot" id="sl1">+</div>
-      <div class="slot" id="sl2">+</div>
-      <div class="slot" id="sl3">+</div>
-      <div class="slot" id="sl4">+</div>
-      <div class="b-price">
-        <span class="b-old" id="bOld">3 950 ₽</span>
-        <span class="b-cur" id="bCur">1 990 ₽</span>
-      </div>
+      <div class="slot" id="sl0">+</div><div class="slot" id="sl1">+</div><div class="slot" id="sl2">+</div><div class="slot" id="sl3">+</div><div class="slot" id="sl4">+</div>
+      <div class="b-price"><span class="b-old" id="bOld">3 950 ₽</span><span class="b-cur" id="bCur">1 990 ₽</span></div>
     </div>
     <div class="b-hint" id="bHint">● Нажми, чтобы включить</div>
   </div>
-
   <div class="tabs" id="tabs">
     <button class="tab active" onclick="setCat('all',this)">Все</button>
     <button class="tab" onclick="setCat('bank',this)">Банки</button>
@@ -103,24 +86,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
     <button class="tab" onclick="setCat('ai',this)">AI</button>
     <button class="tab" onclick="setCat('srv',this)">Сервисы</button>
   </div>
-
   <div class="grid" id="grid"></div>
 </div>
 
-<div id="page-orders" class="page">
-  <h2>Мои заказы</h2>
-  <div class="c-card"><p>После оплаты заказа аккаунт и инструкция придут вам в чат с ботом автоматически.</p></div>
-</div>
-
-<div id="page-ref" class="page">
-  <h2>Реферальная программа</h2>
-  <div class="c-card"><h4>Приглашай друзей</h4><p>Делитесь ссылкой на @M95store_bot и получайте бонусы на бесплатную установку приложений.</p></div>
-</div>
-
-<div id="page-profile" class="page">
-  <h2>Профиль</h2>
-  <div class="c-card"><h4>Поддержка M-Store95</h4><p>Возникли сложности со входом в «Контент и покупки»? Напишите нам в бот.</p><button class="c-btn" style="margin-top:12px" onclick="go('Support')">Написать в поддержку</button></div>
-</div>
+<div id="page-orders" class="page"><h2>Мои заказы</h2><div class="c-card"><p>После оплаты заказа аккаунт и инструкция придут вам в чат с ботом.</p></div></div>
+<div id="page-ref" class="page"><h2>Реферальная программа</h2><div class="c-card"><h4>Приглашай друзей</h4><p>Делитесь ссылкой на @M95store_bot и получайте бонусы.</p></div></div>
+<div id="page-profile" class="page"><h2>Профиль</h2><div class="c-card"><h4>Поддержка M-Store95</h4><p>Нужна помощь? Напишите нам в бот.</p><button class="c-btn" style="margin-top:12px" onclick="go('Support')">Написать в поддержку</button></div></div>
 
 <div class="b-bar" id="bBar" onclick="openBundleCheckout()">Оформить набор</div>
 
@@ -133,46 +104,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
 
 <div class="checkout" id="chk">
   <div class="c-head">
-    <div>
-      <div style="font-size:11px;color:#30d158;font-weight:700">ПРИЛОЖЕНИЯ ДЛЯ IPHONE</div>
-      <h2 id="cTitle" style="margin:2px 0 0">1 приложение</h2>
-    </div>
+    <div><div style="font-size:11px;color:#30d158;font-weight:700">ПРИЛОЖЕНИЯ ДЛЯ IPHONE</div><h2 id="cTitle" style="margin:2px 0 0">1 приложение</h2></div>
     <button class="c-close" onclick="closeChk()">✕</button>
   </div>
-  <div class="c-card">
-    <h4>📱 Нужна iOS 16.0 или новее</h4>
-    <p>Проверьте: «Настройки → Основные → Об этом устройстве». Вход выполняется строго через «Контент и покупки».</p>
-  </div>
-  <div class="c-card c-warn">
-    <h4>⚠️ Важно перед оплатой</h4>
-    <p id="cNote">После оплаты вы получите логин и пароль от общего аккаунта App Store для скачивания приложения. Из основного iCloud выходить не нужно.</p>
-  </div>
+  <div class="c-card"><h4>📱 Нужна iOS 16.0 или новее</h4><p>Вход выполняется строго через «Контент и покупки» в App Store.</p></div>
+  <div class="c-card c-warn"><h4>⚠️ Важно перед оплатой</h4><p id="cNote">После оплаты вы получите логин и пароль от общего аккаунта App Store. Из личного iCloud выходить не нужно.</p></div>
   <div class="c-card" id="cItems"></div>
   <div class="c-total">
-    <div>
-      <div style="font-size:12px;color:#8e8e93" id="cSub">1 приложение</div>
-      <div style="font-size:16px;font-weight:700">К оплате</div>
-    </div>
+    <div><div style="font-size:12px;color:#8e8e93" id="cSub">1 приложение</div><div style="font-size:16px;font-weight:700">К оплате</div></div>
     <div style="font-size:26px;font-weight:800" id="cSum">790 ₽</div>
   </div>
   <button class="c-btn" id="cPayBtn">Оплатить 790 ₽ →</button>
 </div>
 
 <script>
-const PRICES = {
-  oneApp: 790,
-  bundle5: 1990,
-  oldBundle: 3950
-};
-
+const PRICES = { oneApp: 790, bundle5: 1990, oldBundle: 3950 };
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if(tg){ tg.expand(); tg.setHeaderColor('#0d0d0f'); tg.setBackgroundColor('#0d0d0f'); }
-
 document.getElementById('bOld').innerText = PRICES.oldBundle + ' ₽';
 document.getElementById('bCur').innerText = PRICES.bundle5 + ' ₽';
 
 let sec = 'apps', cat = 'all', bundleMode = false, picked = [];
-
 const DB = [
   {s:'apps',n:'Макс',id:'Max',c:'msg',i:'M',bg:'#ff2d55',note:'Истории в этой версии могут не работать.'},
   {s:'apps',n:'ВКонтакте',id:'VK',c:'msg',i:'VK',bg:'#0077ff'},
@@ -186,3 +138,8 @@ const DB = [
   {s:'apps',n:'Озон Банк',id:'Ozon',c:'bank',i:'OZ',bg:'#005bff'},
   {s:'apps',n:'Яндекс Go',id:'YandexGo',c:'srv',i:'Go',bg:'#ffcc00',tc:'#000'},
   {s:'apps',n:'2ГИС',id:'2GIS',c:'srv',i:'2ГИС',bg:'#19b000'},
+  {s:'apps',n:'TikTok',id:'TikTok',c:'msg',i:'TT',bg:'#1c1c1e'},
+  {s:'apps',n:'CapCut',id:'CapCut',c:'ai',i:'CC',bg:'#2c2c2e'},
+  {s:'apps',n:'Wildberries',id:'WB',c:'srv',i:'WB',bg:'#cb11ab'},
+  {s:'apps',n:'Россельхоз',id:'RSHB',c:'bank',i:'РСХБ',bg:'#2e7d32'},
+  {s:'codes',n:'Apple 1000₽',id:'Apple1000',c:'code',i:'',bg:'#2c2c2e',p:1190},
