@@ -119,7 +119,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
 
 <div id="page-profile" class="page">
   <h2>Профиль</h2>
-  <div class="c-card"><h4>Поддержка M-Store95</h4><p>Возникли сложности со входом в «Контент и покупки»? Напишите нам в бот.</p><button class="c-btn" style="margin-top:12px" onclick="go('Нужна помощь поддержки')">Написать в поддержку</button></div>
+  <div class="c-card"><h4>Поддержка M-Store95</h4><p>Возникли сложности со входом в «Контент и покупки»? Напишите нам в бот.</p><button class="c-btn" style="margin-top:12px" onclick="go('Support')">Написать в поддержку</button></div>
 </div>
 
 <div class="b-bar" id="bBar" onclick="openBundleCheckout()">Оформить набор</div>
@@ -159,11 +159,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
 </div>
 
 <script>
-// === НАСТРОЙКИ ТВОИХ ЦЕН (МЕНЯЙ ЦИФРЫ ЗДЕСЬ) ===
 const PRICES = {
-  oneApp: 790,      // Цена за 1 приложение
-  bundle5: 1990,    // Цена за набор из 5 приложений
-  oldBundle: 3950   // Старая зачёркнутая цена набора
+  oneApp: 790,
+  bundle5: 1990,
+  oldBundle: 3950
 };
 
 const tg = window.Telegram ? window.Telegram.WebApp : null;
@@ -186,3 +185,6 @@ const DB = [
   {s:'apps',n:'Газпромбанк',c:'bank',i:'ГПБ',bg:'#1c3f95'},
   {s:'apps',n:'Озон Банк',c:'bank',i:'OZ',bg:'#005bff'},
   {s:'apps',n:'Яндекс Go',c:'srv',i:'Go',bg:'#ffcc00',tc:'#000'},
+  {s:'apps',n:'2ГИС',c:'srv',i:'2ГИС',bg:'#19b000'},
+  {s:'apps',n:'TikTok',c:'msg',i:'TT',bg:'#1c1c1e'},
+  {s:'apps',n:'CapCut',c:'ai',i:'CC',bg:'#2c2c2e'},
