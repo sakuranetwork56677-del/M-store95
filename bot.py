@@ -1,18 +1,16 @@
 import asyncio
 import logging
 import re
-import uuid
-import aiohttp
+from urllib.parse import quote
 from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import CommandStart
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton, LabeledPrice, PreCheckoutQuery
 
-BOT_TOKEN = "ВСТАВЬ_СЮДА_СВЕЖИЙ_ТОКЕН"
+BOT_TOKEN = "9066319615:AAF8QkMdlIo8cEYKFilGMpVxZ687IaZOubs "
 ADMIN_ID = 8960284092
 
-# Сюда впишешь ключи, когда менеджер Platega.io выдаст доступ:
-PLATEGA_MERCHANT_ID = ""
-PLATEGA_SECRET = ""
+# Вставь сюда свою скопированную ссылку из CloudTips (внутри кавычек):
+CLOUDTIPS_URL = "https://pay.cloudtips.ru/p/4f7a01bd"
 
 WEBAPP_URL = "https://" + "sakuranetwork56677-del.github.io" + "/M-store95/store.html"
 
@@ -29,31 +27,9 @@ def get_main_kb():
          InlineKeyboardButton(text="💬 Поддержка", callback_data="support")]
     ])
 
-async def create_platega_link(amount: int, description: str, order_id: str):
-    if not PLATEGA_MERCHANT_ID or not PLATEGA_SECRET:
-        return None
-    url = "https://platega.io"
-    headers = {
-        "Content-Type": "application/json",
-        "X-MerchantId": PLATEGA_MERCHANT_ID,
-        "X-Secret": PLATEGA_SECRET
-    }
-    payload = {
-        "paymentMethod": 2,
-        "paymentDetails": {"amount": amount, "currency": "RUB"},
-        "description": description[:100],
-        "return": "https://t.me",
-        "failedUrl": "https://t.me",
-        "payload": order_id
-    }
-    try:
-        async with aiohttp.ClientSession() as session:
-            async with session.post(url, json=payload, headers=headers, timeout=10) as resp:
-                data = await resp.json()
-                return data.get("redirect") or data.get("url") or data.get("paymentUrl")
-    except Exception as e:
-        logging.error(f"Platega error: {e}")
-        return None
+def build_pay_link(amount: int, title: str):
+    sep = "&" if "?" in CLOUDTIPS_URL else "?"
+    return f"{CLOUDTIPS_URL}{sep}amount={amount}&comment={quote(title)}"
 
 @dp.message(CommandStart())
 async def cmd_start(message: types.Message):
@@ -65,25 +41,22 @@ async def cmd_start(message: types.Message):
         title = raw_text.split("|")[0].strip()
         
         user_orders[message.from_user.id] = {"title": title, "amount": amount}
-        order_id = f"{message.from_user.id}_{uuid.uuid4().hex[:6]}"
+        pay_url = build_pay_link(amount, title)
         
-        pay_url = await create_platega_link(amount, title, order_id)
-        buttons = []
-        if pay_url:
-            buttons.append([InlineKeyboardButton(text=f"💳 Оплатить {amount} ₽ (СБП / Карта)", url=pay_url)])
-            buttons.append([InlineKeyboardButton(text="✅ Я оплатил(а)", callback_data="check_pay")])
-        else:
-            buttons.append([InlineKeyboardButton(text="💬 Оформить через менеджера", callback_data="manual_order")])
-            
-        buttons.append([InlineKeyboardButton(text="⭐️ Оплатить Telegram Stars", callback_data="pay_stars")])
-        buttons.append([InlineKeyboardButton(text="🛍 Вернуться в магазин", web_app=WebAppInfo(url=WEBAPP_URL))])
+        kb = InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text=f"💳 Оплатить {amount} ₽ (СБП / Карта РФ)", url=pay_url)],
+            [InlineKeyboardButton(text="✅ Я оплатил(а)", callback_data="check_pay")],
+            [InlineKeyboardButton(text="⭐️ Оплатить Telegram Stars", callback_data="pay_stars")],
+            [InlineKeyboardButton(text="🛍 Вернуться в магазин", web_app=WebAppInfo(url=WEBAPP_URL))]
+        ])
 
         await message.answer(
             f"📦 <b>Ваш заказ:</b> {title}\n"
             f"💰 <b>Сумма к оплате:</b> {amount} ₽\n\n"
-            f"Выберите способ оплаты ниже 👇",
+            f"1️⃣ Нажмите кнопку <b>«Оплатить»</b> ниже (оплата по СБП или картой без показа личных данных).\n"
+            f"2️⃣ После перевода нажмите <b>«✅ Я оплатил(а)»</b> или отправьте скриншот чека сюда 👇",
             parse_mode="HTML",
-            reply_markup=InlineKeyboardMarkup(inline_keyboard=buttons)
+            reply_markup=kb
         )
     else:
         await message.answer(
@@ -106,22 +79,73 @@ async def how_to_install(callback: types.CallbackQuery):
     )
     await callback.answer()
 
-@dp.callback_query(F.data.in_({"check_pay", "manual_order"}))
+@dp.callback_query(F.data == "check_pay")
 async def notify_admin_order(callback: types.CallbackQuery):
     user = callback.from_user
     username = f"@{user.username}" if user.username else f"ID: {user.id}"
     order = user_orders.get(user.id, {"title": "Заказ из каталога", "amount": 790})
     
+    admin_kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="✅ Подтвердить оплату", callback_data=f"ok_{user.id}"),
+         InlineKeyboardButton(text="❌ Не поступила", callback_data=f"no_{user.id}")]
+    ])
+
     await callback.message.answer(
-        "⏳ <b>Заявка передана менеджеру!</b>\n\nМы проверим оплату и сразу отправим вам данные для входа и инструкцию в этот чат.",
+        "⏳ <b>Проверяем оплату!</b>\n\nКак только платёж отобразится, менеджер сразу отправит вам логин, пароль и инструкцию в этот чат.",
         parse_mode="HTML"
     )
     await bot.send_message(
         ADMIN_ID,
-        f"🔔 <b>Заявка на выдачу!</b>\n\n👤 Клиент: {user.full_name} ({username})\n📦 Заказ: <b>{order['title']}</b>\n💰 Сумма: <b>{order['amount']} ₽</b>",
-        parse_mode="HTML"
+        f"💰 <b>Клиент нажал «Я оплатил(а)»!</b>\n\n👤 Клиент: {user.full_name} ({username})\n📦 Заказ: <b>{order['title']}</b>\n💵 Сумма: <b>{order['amount']} ₽</b>\n\nПроверьте поступление в CloudTips / Т-Банке:",
+        parse_mode="HTML",
+        reply_markup=admin_kb
     )
     await callback.answer()
+
+@dp.message(F.photo | F.document)
+async def handle_receipt(message: types.Message):
+    if message.from_user.id == ADMIN_ID:
+        return
+    user = message.from_user
+    username = f"@{user.username}" if user.username else f"ID: {user.id}"
+    order = user_orders.get(user.id, {"title": "Заказ из каталога", "amount": 790})
+
+    admin_kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="✅ Подтвердить оплату", callback_data=f"ok_{user.id}"),
+         InlineKeyboardButton(text="❌ Отклонить", callback_data=f"no_{user.id}")]
+    ])
+
+    await message.answer("⏳ Чек получен! Проверяем поступление, скоро отправим доступ...")
+    await message.forward(ADMIN_ID)
+    await bot.send_message(
+        ADMIN_ID,
+        f"🧾 <b>Чек от клиента!</b>\n\n👤 Клиент: {user.full_name} ({username})\n📦 Заказ: <b>{order['title']}</b> ({order['amount']} ₽)",
+        parse_mode="HTML",
+        reply_markup=admin_kb
+    )
+
+@dp.callback_query(F.data.startswith("ok_"))
+async def approve_payment(callback: types.CallbackQuery):
+    client_id = int(callback.data.split("_")[1])
+    order = user_orders.get(client_id, {"title": "Ваш заказ"})
+    await bot.send_message(
+        client_id,
+        f"🎉 <b>Оплата подтверждена!</b>\n\nВаш заказ (<b>{order['title']}</b>) принят. Менеджер сейчас отправит вам данные для входа в App Store!",
+        parse_mode="HTML"
+    )
+    await callback.message.edit_text(callback.message.text + "\n\n✅ <b>ОПЛАТА ПОДТВЕРЖДЕНА</b>", parse_mode="HTML")
+    await callback.answer("Оплата подтверждена!")
+
+@dp.callback_query(F.data.startswith("no_"))
+async def reject_payment(callback: types.CallbackQuery):
+    client_id = int(callback.data.split("_")[1])
+    await bot.send_message(
+        client_id,
+        "❌ <b>Оплата пока не найдена.</b>\n\nПожалуйста, проверьте, прошёл ли перевод, или отправьте скриншот чека в этот чат.",
+        parse_mode="HTML"
+    )
+    await callback.message.edit_text(callback.message.text + "\n\n❌ <b>НЕ ПОДТВЕРЖДЕНО</b>", parse_mode="HTML")
+    await callback.answer("Отклонено")
 
 @dp.callback_query(F.data == "pay_stars")
 async def send_stars_invoice(callback: types.CallbackQuery):
@@ -145,7 +169,7 @@ async def process_pre_checkout(pre_checkout_query: PreCheckoutQuery):
 async def process_successful_payment(message: types.Message):
     user = message.from_user
     username = f"@{user.username}" if user.username else f"ID: {user.id}"
-    order = user_orders.get(user.id, {"title": "Заказ из витрины", "amount": 790})
+    order = user_orders.get(user.id, {"title": "Заказ из витрины"})
     await message.answer(
         f"🎉 <b>Оплата звёздами прошла успешно!</b>\n\nВаш заказ: <b>{order['title']}</b>\nМенеджер уже получил уведомление и сейчас выдаст доступ!",
         parse_mode="HTML"
