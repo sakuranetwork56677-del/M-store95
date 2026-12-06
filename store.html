@@ -34,12 +34,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
 .tab{padding:7px 14px;border-radius:16px;border:none;background:#1c1c1e;color:#aeaeb2;font-size:13px;font-weight:600;white-space:nowrap}
 .tab.active{background:#fff;color:#000}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
-.g-item{text-align:center;position:relative}
+.g-item{text-align:center;position:relative;cursor:pointer}
 .g-icon{width:100%;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:6px;position:relative}
 .g-check{position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:#30d158;color:#000;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .g-name{font-size:11px;color:#e5e5ea;line-height:1.2;word-break:break-word}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#121214;display:flex;justify-content:space-around;padding:9px 0 18px;border-top:1px solid #2c2c2e;z-index:50}
-.nav-item{text-align:center;font-size:10px;color:#8e8e93;font-weight:600;flex:1}
+.nav-item{text-align:center;font-size:10px;color:#8e8e93;font-weight:600;flex:1;cursor:pointer}
 .nav-item.active{color:#30d158}
 .nav-icon{font-size:19px;display:block;margin-bottom:2px}
 .page{display:none}
@@ -52,7 +52,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0d0d0f;
 .c-card p{margin:0;font-size:12px;color:#8e8e93;line-height:1.4}
 .c-warn{background:#241c11;border:1px solid #4a3518;color:#f5a623}
 .c-total{display:flex;justify-content:space-between;align-items:center;background:#1c1c1e;border-radius:16px;padding:16px;margin:14px 0}
-.c-btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800}
+.c-btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800;cursor:pointer}
 .b-bar{display:none;position:fixed;bottom:70px;left:14px;right:14px;background:#30d158;color:#000;padding:14px;border-radius:16px;font-weight:800;text-align:center;z-index:60;box-shadow:0 6px 20px rgba(48,209,88,.35)}
 </style>
 </head>
@@ -165,7 +165,7 @@ const PRICES = {
   oldBundle: 3950
 };
 
-const tg = window.Telegram ? window.Telegram.WebApp : null;
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if(tg){ tg.expand(); tg.setHeaderColor('#0d0d0f'); tg.setBackgroundColor('#0d0d0f'); }
 
 document.getElementById('bOld').innerText = PRICES.oldBundle + ' ₽';
@@ -174,18 +174,15 @@ document.getElementById('bCur').innerText = PRICES.bundle5 + ' ₽';
 let sec = 'apps', cat = 'all', bundleMode = false, picked = [];
 
 const DB = [
-  {s:'apps',n:'Макс',c:'msg',i:'M',bg:'#ff2d55',note:'Истории в этой версии могут не работать.'},
-  {s:'apps',n:'ВКонтакте',c:'msg',i:'VK',bg:'#0077ff'},
-  {s:'apps',n:'Сбербанк',c:'bank',i:'С',bg:'#21a038'},
-  {s:'apps',n:'Авито',c:'srv',i:'АВ',bg:'#00aaff'},
-  {s:'apps',n:'ВТБ Банк',c:'bank',i:'ВТБ',bg:'#002882'},
-  {s:'apps',n:'Т-Банк',c:'bank',i:'Т',bg:'#ffdd2d',tc:'#000'},
-  {s:'apps',n:'Альфа-Банк',c:'bank',i:'А',bg:'#ef3124'},
-  {s:'apps',n:'ChatGPT',c:'ai',i:'AI',bg:'#10a37f'},
-  {s:'apps',n:'Газпромбанк',c:'bank',i:'ГПБ',bg:'#1c3f95'},
-  {s:'apps',n:'Озон Банк',c:'bank',i:'OZ',bg:'#005bff'},
-  {s:'apps',n:'Яндекс Go',c:'srv',i:'Go',bg:'#ffcc00',tc:'#000'},
-  {s:'apps',n:'2ГИС',c:'srv',i:'2ГИС',bg:'#19b000'},
-  {s:'apps',n:'TikTok',c:'msg',i:'TT',bg:'#1c1c1e'},
-  {s:'apps',n:'CapCut',c:'ai',i:'CC',bg:'#2c2c2e'},
-  {s:'apps',n:'Wildberries',c:'srv',i:'WB',bg:'#cb11ab'},
+  {s:'apps',n:'Макс',id:'Max',c:'msg',i:'M',bg:'#ff2d55',note:'Истории в этой версии могут не работать.'},
+  {s:'apps',n:'ВКонтакте',id:'VK',c:'msg',i:'VK',bg:'#0077ff'},
+  {s:'apps',n:'Сбербанк',id:'Sber',c:'bank',i:'С',bg:'#21a038'},
+  {s:'apps',n:'Авито',id:'Avito',c:'srv',i:'АВ',bg:'#00aaff'},
+  {s:'apps',n:'ВТБ Банк',id:'VTB',c:'bank',i:'ВТБ',bg:'#002882'},
+  {s:'apps',n:'Т-Банк',id:'TBank',c:'bank',i:'Т',bg:'#ffdd2d',tc:'#000'},
+  {s:'apps',n:'Альфа-Банк',id:'Alfa',c:'bank',i:'А',bg:'#ef3124'},
+  {s:'apps',n:'ChatGPT',id:'ChatGPT',c:'ai',i:'AI',bg:'#10a37f'},
+  {s:'apps',n:'Газпромбанк',id:'GPB',c:'bank',i:'ГПБ',bg:'#1c3f95'},
+  {s:'apps',n:'Озон Банк',id:'Ozon',c:'bank',i:'OZ',bg:'#005bff'},
+  {s:'apps',n:'Яндекс Go',id:'YandexGo',c:'srv',i:'Go',bg:'#ffcc00',tc:'#000'},
+  {s:'apps',n:'2ГИС',id:'2GIS',c:'srv',i:'2ГИС',bg:'#19b000'},
