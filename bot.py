@@ -4,8 +4,8 @@ from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import CommandStart
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton, LabeledPrice, PreCheckoutQuery
 
-BOT_TOKEN = " 9066319615:AAF8QkMdlIo8cEYKFilGMpVxZ687IaZOubs "
-ADMIN_ID = 8960284092
+BOT_TOKEN = "ВСТАВЬ_СЮДА_СВЕЖИЙ_ТОКЕН"
+ADMIN_ID = 123456789
 PAYMENT_DETAILS = "📱 СБП: +7 966 196 18 88 (Т-Банк)\n👤 Получатель: Милана И."
 WEBAPP_URL = "https://" + "sakuranetwork56677-del.github.io" + "/M-store95/store.html"
 
@@ -14,7 +14,6 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 user_orders = {}
-waiting_receipt = set()
 
 def get_main_kb():
     return InlineKeyboardMarkup(inline_keyboard=[
@@ -25,7 +24,7 @@ def get_main_kb():
 
 def get_pay_kb():
     return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="💳 Перевод на карту / СБП", callback_data="pay_sbp")],
+        [InlineKeyboardButton(text="💳 Перевод на карту / СБП (Т-Банк)", callback_data="pay_sbp")],
         [InlineKeyboardButton(text="⭐️ Оплатить Telegram Stars", callback_data="pay_stars")],
         [InlineKeyboardButton(text="🛍 Вернуться в магазин", web_app=WebAppInfo(url=WEBAPP_URL))]
     ])
@@ -75,9 +74,8 @@ async def select_cert(callback: types.CallbackQuery):
 @dp.callback_query(F.data == "pay_sbp")
 async def send_sbp_details(callback: types.CallbackQuery):
     order = user_orders.get(callback.from_user.id, "Заказ M-Store95")
-    waiting_receipt.add(callback.from_user.id)
     await callback.message.answer(
-        f"💳 <b>Оплата переводом (СБП / Карта)</b>\n\n"
+        f"💳 <b>Оплата переводом (Т-Банк / СБП)</b>\n\n"
         f"📦 Товар: <b>{order}</b>\n\n"
         f"<b>Реквизиты для перевода:</b>\n{PAYMENT_DETAILS}\n\n"
         f"📸 <b>После перевода отправьте скриншот или PDF-чек прямо в этот чат!</b>",
@@ -92,7 +90,6 @@ async def handle_receipt(message: types.Message):
     user = message.from_user
     username = f"@{user.username}" if user.username else f"ID: {user.id}"
     order = user_orders.get(user.id, "Заказ из витрины")
-    waiting_receipt.discard(user.id)
 
     admin_kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="✅ Подтвердить оплату", callback_data=f"ok_{user.id}"),
