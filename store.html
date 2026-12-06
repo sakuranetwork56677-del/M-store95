@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>M-Store95</title>
-<script src="https://telegram.org"></script>
-<style>
+<script>document.write('<scr'+'ipt src="https://'+'telegram.org'+'/js/telegram-web-app.js"></scr'+'ipt>');</script>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:12px 14px 85px;margin:0}
 .seg{display:flex;background:#1c1c1e;border-radius:24px;padding:4px;margin-bottom:12px}
@@ -117,6 +116,67 @@ const DB=[
   {s:'codes',n:'PS Store',id:'PSStore',c:'code',i:'PS',bg:'#00439c',p:990},
   {s:'codes',n:'Steam 500₽',id:'Steam500',c:'code',i:'STM',bg:'#171a21',p:650}
 ];
-function setSec(s){sec=s;document.getElementById('sA').classList.toggle('active',s==='apps');document.getElementById('sC').classList.toggle('active',s==='codes');document.getElementById('bBox').style.display=s==='apps'?'block':'none';document.getElementById('tabs').style.display=s==='apps'?'flex':'none';render();}
+w setSec(s){sec=s;document.getElementById('sA').classList.toggle('active',s==='apps');document.getElementById('sC').classList.toggle('active',s==='codes');document.getElementById('bBox').style.display=s==='apps'?'block':'none';document.getElementById('tabs').style.display=s==='apps'?'flex':'none';render();}
 function setCat(c,b){cat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');render();}
 function togB(){bMode=!bMode;picked=[];document.getElementById('bBox').classList.toggle('on',bMode);document.getElementById('bHint').innerText=bMode?'● Выбери до 5 приложений ниже':'● Нажми, чтобы включить';updS();render();}
+function updS(){
+  for(let k=0;k<5;k++){
+    const e=document.getElementById('sl'+k);
+    if(picked[k]){e.innerText=picked[k].i;e.style.background=picked[k].bg;e.style.color=picked[k].tc||'#fff';}
+    else{e.innerText='+';e.style.background='#2c2c2e';e.style.color='#8e8e93';}
+  }
+  const bar=document.getElementById('bBar');
+  if(bMode&&picked.length>0){bar.style.display='block';bar.innerText='Оформить набор ('+picked.length+'/5) за '+PRICES.bundle5+' ₽';}
+  else bar.style.display='none';
+}
+function tap(it){
+  if(bMode&&sec==='apps'){
+    const i=picked.indexOf(it);
+    if(i>-1)picked.splice(i,1);else if(picked.length<5)picked.push(it);
+    updS();render();return;
+  }
+  openC(it.id,[it],it.p||PRICES.oneApp,it.note);
+}
+function openB(){openC('Nabor_'+picked.map(x=>x.id).join('_'),picked,PRICES.bundle5);}
+function openC(code,items,pr,note){
+  document.getElementById('cT').innerText=items.length>1?items.length+' приложений':'1 приложение';
+  document.getElementById('cSub').innerText=items.length>1?'Набор приложений':items[0].n;
+  document.getElementById('cN').innerText=note||'После оплаты вы получите доступ к общему аккаунту App Store. Из личного iCloud выходить не нужно.';
+  const box=document.getElementById('cIt');box.innerHTML='';
+  items.forEach(x=>{
+    const r=document.createElement('div');r.className='row';
+    const m=document.createElement('div');m.className='mini';m.style.background=x.bg;m.style.color=x.tc||'#fff';m.innerText=x.i;
+    const b=document.createElement('b');b.innerText=x.n;
+    r.append(m,b);box.append(r);
+  });
+  document.getElementById('cSum').innerText=pr+' ₽';
+  document.getElementById('cBtn').innerText='Оплатить '+pr+' ₽ →';
+  document.getElementById('cBtn').onclick=()=>go((code+'_'+pr+'rub').slice(0,60));
+  document.getElementById('chk').style.display='block';
+}
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const g=document.getElementById('grid');g.innerHTML='';
+  DB.filter(x=>x.s===sec&&(sec!=='apps'||cat==='all'||x.c===cat)&&x.n.toLowerCase().includes(q)).forEach(x=>{
+    const d=document.createElement('div');d.className='g-item';d.onclick=()=>tap(x);
+    const ic=document.createElement('div');ic.className='g-icon';ic.style.background=x.bg;ic.style.color=x.tc||'#fff';ic.innerText=x.i;
+    if(bMode&&picked.indexOf(x)>-1){const ck=document.createElement('div');ck.className='g-chk';ck.innerText='✓';ic.append(ck);}
+    const nm=document.createElement('div');nm.className='g-name';nm.innerText=x.n;
+    d.append(ic,nm);g.append(d);
+  });
+}
+function tab(p,e){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('p-'+p).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  e.classList.add('active');
+}
+function go(c){
+  const u='https://'+'t.me'+'/M95store_bot?start='+encodeURIComponent(c);
+  if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);tg.close();}
+  else{window.open(u,'_blank');}
+}
+render();
+</script>
+</body>
+</html>
