@@ -22,7 +22,7 @@ body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:
 .tab.active{background:#fff;color:#000}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
 .g-item{text-align:center}
-.g-icon{width:100%;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:6px;position:relative}
+.g-icon{width:100%;aspect-ratio:1/1;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin-bottom:6px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .g-chk{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#30d158;color:#000;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .g-name{font-size:11px;color:#e5e5ea}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#121214;display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid #2c2c2e;z-index:50}
@@ -33,8 +33,9 @@ body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:
 .card{background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:10px}
 .btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800}
 .b-bar{display:none;position:fixed;bottom:75px;left:14px;right:14px;background:#30d158;color:#000;padding:14px;border-radius:16px;font-weight:800;text-align:center;z-index:60}
-/style>.g-icon svg{width:56%;height:56%;display:block}.code-card{background:#1c1c1e;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:14px}.code-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.code-ico svg{width:60%;height:60%}
-/style>
+.code-card{background:#1c1c1e;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
+.code-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex-shrink:0}
+</style>
 </head>
 <body>
 <div id="p-cat" class="page active">
@@ -43,7 +44,7 @@ body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:
   <input type="text" class="search" id="q" placeholder="🔍 Найти приложение" oninput="render()">
   <div class="bundle" id="bBox" onclick="togB()">
     <div style="display:flex;justify-content:space-between"><b>5 любых приложений</b><span style="color:#30d158;font-weight:700">-50%</span></div>
-    <div class="slots"><div class="slot" id="sl0">+</div><div class="slot" id="sl1">+</div><div class="slot" id="sl2">+</div><div class="slot" id="sl3">+</div><div class="slot" id="sl4">+</div><div style="margin-left:auto;text-align:right"><div style="font-size:12px;color:#8e8e93;text-decoration:line-through">3 950 ₽</div><b style="font-size:18px">1 990 ₽</b></div></div>
+    <div class="slots"><div class="slot" id="sl0">+</div><div class="slot" id="sl1">+</div><div class="slot" id="sl2">+</div><div class="slot" id="sl3">+</div><div class="slot" id="sl4">+</div><div style="margin-left:auto;text-align:right"><div style="font-size:12px;color:#8e8e93;text-decoration:line-through">3 950 ₽</div><b style="font-size:18px" id="bPriceLbl">1 990 ₽</b></div></div>
     <div style="font-size:12px;color:#8e8e93;margin-top:6px" id="bHint">● Нажми, чтобы включить</div>
   </div>
   <div class="tabs" id="tabs"><button class="tab active" onclick="setCat('all',this)">Все</button><button class="tab" onclick="setCat('bank',this)">Банки</button><button class="tab" onclick="setCat('msg',this)">Общение</button><button class="tab" onclick="setCat('ai',this)">AI</button><button class="tab" onclick="setCat('srv',this)">Сервисы</button></div>
