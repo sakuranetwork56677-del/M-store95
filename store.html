@@ -117,29 +117,6 @@ const DB=[
   {s:'codes',n:'PS Store',id:'PSStore',c:'code',i:'PS',bg:'#00439c',p:990},
   {s:'codes',n:'Steam 500₽',id:'Steam500',c:'code',i:'STM',bg:'#171a21',p:650}
 ];
-function setSec(s){
-  sec=s;
-  document.getElementById('sA').classList.toggle('active',s==='apps');
-  document.getElementById('sC').classList.toggle('active',s==='codes');
-  document.getElementById('bBox').style.display=s==='apps'?'block':'none';
-  document.getElementById('tabs').style.display=s==='apps'?'flex':'none';
-  render();
-}
-function setCat(c,b){
-  cat=c;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  b.classList.add('active');
-  render();
-}
-function togB(){
-  bMode=!bMode;
-  picked=[];
-  document.getElementById('bBox').classList.toggle('on',bMode);
-  document.getElementById('bHint').innerText=bMode?'● Выбери до 5 приложений ниже':'● Нажми, чтобы включить';
-  updS();
-  render();
-}
-function updS(){
-  for(let k=0;k<5;k++){
-    const e=document.getElementById('sl'+k);
-    if(picked[k]){e.innerText=picked[k].i;e.style.
+function setSec(s){sec=s;document.getElementById('sA').classList.toggle('active',s==='apps');document.getElementById('sC').classList.toggle('active',s==='codes');document.getElementById('bBox').style.display=s==='apps'?'block':'none';document.getElementById('tabs').style.display=s==='apps'?'flex':'none';render();}
+function setCat(c,b){cat=c;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');render();}
+function togB(){bMode=!bMode;picked=[];document.getElementById('bBox').classList.toggle('on',bMode);document.getElementById('bHint').innerText=bMode?'● Выбери до 5 приложений ниже':'● Нажми, чтобы включить';updS();render();}
