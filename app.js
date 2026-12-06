@@ -1,4 +1,4 @@
-const PRICES = { oneApp: 790, bundle5: 1990 };
+const PRICES = { oneApp: 490, bundle5: 1499 };
 const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 if(tg){ tg.expand(); tg.setHeaderColor('#0d0d0f'); tg.setBackgroundColor('#0d0d0f'); }
 let sec='apps', cat='all', bMode=false, picked=[];
