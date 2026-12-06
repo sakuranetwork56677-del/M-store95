@@ -6,7 +6,7 @@ from aiogram import Bot, Dispatcher, types, F
 from aiogram.filters import CommandStart
 from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton, LabeledPrice, PreCheckoutQuery
 
-BOT_TOKEN = "9066319615:AAF8QkMdlIo8cEYKFilGMpVxZ687IaZOubs "
+BOT_TOKEN = "9066319615:AAF8QkMdlIo8cEYKFilGMpVxZ687IaZOubs"
 ADMIN_ID = 8960284092
 
 # Вставь сюда свою скопированную ссылку из CloudTips (внутри кавычек):
