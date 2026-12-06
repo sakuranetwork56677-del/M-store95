@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>M-Store95</title>
-<script>document.write('<scr'+'ipt src="https://telegram.org"></scr'+'ipt>');</script>
+<script src="https://telegram.org"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:12px 14px 85px;margin:0}
@@ -21,7 +21,7 @@ body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:7px 14px;border-radius:16px;border:none;background:#1c1c1e;color:#aeaeb2;font-size:13px;font-weight:600;white-space:nowrap}
-.g-icon{width:100%;aspect-ratio:1/1;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin-bottom:6px;position:relative;background-image:linear-gradient(155deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 55%,rgba(0,0,0,.22) 100%);box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.35);letter-spacing:-.5px}
+.tab.active{background:#fff;color:#000}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
 .g-item{text-align:center}
 .g-icon{width:100%;aspect-ratio:1/1;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:6px;position:relative}
@@ -35,6 +35,8 @@ body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:
 .card{background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:10px}
 .btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800}
 .b-bar{display:none;position:fixed;bottom:70px;left:14px;right:14px;background:#30d158;color:#000;padding:14px;border-radius:16px;font-weight:800;text-align:center;z-index:60}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.mini{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px}
 </style>
 </head>
 <body>
@@ -92,7 +94,6 @@ const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : 
 if(tg){ tg.expand(); tg.setHeaderColor('#0d0d0f'); tg.setBackgroundColor('#0d0d0f'); }
 document.getElementById('bOld').innerText = PRICES.oldBundle + ' ₽';
 document.getElementById('bCur').innerText = PRICES.bundle5 + ' ₽';
-
 let sec='apps', cat='all', bMode=false, picked=[];
 const DB=[
   {s:'apps',n:'Макс',id:'Max',c:'msg',i:'M',bg:'#ff2d55',note:'Истории в этой версии могут не работать.'},
@@ -116,7 +117,6 @@ const DB=[
   {s:'codes',n:'PS Store',id:'PSStore',c:'code',i:'PS',bg:'#00439c',p:990},
   {s:'codes',n:'Steam 500₽',id:'Steam500',c:'code',i:'STM',bg:'#171a21',p:650}
 ];
-
 function setSec(s){
   sec=s;
   document.getElementById('sA').classList.toggle('active',s==='apps');
@@ -141,6 +141,3 @@ function togB(){
 }
 function updS(){
   for(let k=0;k<5;k++){
-    const e=document.getElementById('sl'+k);
-    if(picked[k]){e.innerText=picked[k].i;e.style.background=picked[k].bg;e.style.color=picked[k].tc||'#fff';}
-
