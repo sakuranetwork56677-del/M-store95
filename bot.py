@@ -6,7 +6,7 @@ from aiogram.filters import CommandStart, CommandObject
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 
 # 👇 ВПИШИ СЮДА СВОИ ДАННЫЕ ВНУТРИ КАВЫЧЕК 👇
-BOT_TOKEN = "9066319615:AAG1mfcrHGrABI-Xv0bTNVn12pause-t1lg "
+BOT_TOKEN = "9066319615:AAG1mfcrHGrABI-Xv0bTNVn12pause-t1lg"
 ADMIN_ID = 8960284092
 CLOUDTIPS_URL = "https://pay.cloudtips.ru/p/4f7a01bd"
 WEBAPP_URL = "https://github.io"
