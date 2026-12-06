@@ -6,7 +6,7 @@ from aiogram.types import WebAppInfo, InlineKeyboardMarkup, InlineKeyboardButton
 
 BOT_TOKEN = "9066319615:AAF8QkMdlIo8cEYKFilGMpVxZ687IaOubs"
 ADMIN_ID = 8960284092
-PAYMENT_DETAILS = "📱 СБП: +7 966 196 18 88 (Т-Банк)👤 Получатель Имя Ф."Милана И
+PAYMENT_DETAILS = "📱 СБП: +7 966 196 18 88 (Т-Банк)👤 Получатель Имя Ф."Милана И"
 WEBAPP_URL = "https://" + "sakuranetwork56677-del.github.io" + "/M-store95/store.html"
 
 logging.basicConfig(level=logging.INFO)
