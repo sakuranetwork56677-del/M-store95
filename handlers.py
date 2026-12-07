@@ -166,6 +166,6 @@ def setup_handlers(admin_id: int, cloudtips_url: str, webapp_url: str):
             parse_mode="Markdown"
         )
         await message.copy_to(admin_id)
-        await message.answer("📩 Сообщение передано менеджеру! Скоро ответим.")
+        await message.bot.send_message( "📩 Сообщение передано менеджеру! Скоро ответим.")
 
     return router
