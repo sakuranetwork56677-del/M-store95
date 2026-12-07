@@ -15,65 +15,6 @@ logging.basicConfig(level=logging.INFO)
 bot = bot = Bot(token=BOT_TOKEN.strip())
 dp = Dispatcher()
 
-def main_kb():
-    return InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="🛍 Открыть каталог M-Store95", web_app=WebAppInfo(url=WEBAPP_URL))],
-        [InlineKeyboardButton(text="💬 Поддержка", callback_data="support")]
-    ])
-
-@dp.message(CommandStart())
-async def cmd_start(message: types.Message, command: CommandObject):
-    arg = command.args
-    if not arg or arg == "Support":
-        if arg == "Support":
-            await message.answer("✍️ Напишите ваш вопрос прямо в этот чат — менеджер скоро ответит вам!")
-            return
-        await message.answer(
-            "👋 Добро пожаловать в **M-Store95**!\n\n"
-            "Устанавливайте банковские и зарубежные приложения на iPhone без смены iCloud.\n"
-            "Нажмите кнопку ниже, чтобы открыть каталог 👇",
-            reply_markup=main_kb(),
-            parse_mode="Markdown"
-        )
-        return
-
-    parts = arg.split("_")
-    price_str = parts[-1].replace("rub", "").replace("р", "").replace("₽", "")
-    item_name = " ".join(parts[:-1]) if len(parts) > 1 else arg
-    item_name = item_name.replace("Nabor", "Набор:")
-
-    pay_kb = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text=f"💳 Оплатить {price_str} ₽ (СБП / Карта РФ)", url=CLOUDTIPS_URL)],
-        [InlineKeyboardButton(text="✅ Я оплатил(а)", callback_data=f"paid:{message.from_user.id}:{price_str}:{item_name[:30]}")],
-        [InlineKeyboardButton(text="🔙 Вернуться в каталог", web_app=WebAppInfo(url=WEBAPP_URL))]
-    ])
-
-    await message.answer(
-        f"🧾 **Ваш заказ оформлен!**\n\n"
-        f"📦 **Товар:** {item_name}\n"
-        f"💰 **К оплате:** {price_str} ₽\n\n"
-        f"1️⃣ Нажмите кнопку **«Оплатить»** и переведите ровно **{price_str} ₽**.\n"
-        f"2️⃣ После перевода нажмите **«✅ Я оплатил(а)»** — мы сразу отправим данные для входа.",
-        reply_markup=pay_kb,
-        parse_mode="Markdown"
-    )
-
-@dp.callback_query(F.data == "support")
-async def cb_support(call: types.CallbackQuery):
-    await call.message.answer("✍️ Напишите ваш вопрос прямо сюда — менеджер ответит в ближайшее время!")
-    await call.answer()
-
-@dp.callback_query(F.data.startswith("paid:"))
-async def cb_paid(call: types.CallbackQuery):
-    _, uid, price, item = call.data.split(":", 3)
-    user = call.from_user
-    uname = f"@{user.username}" if user.username else "без юзернейма"
-
-    await call.message.edit_text(
-        f"⏳ **Проверяем оплату!**\n\n"
-        f"📦 Заказ: **{item}** ({price} ₽)\n"
-        f"Менеджер уже получил уведомление и скоро отправит вам логин, пароль и инструкцию прямо в этот чат.",
-        parse_mode="Markdown"
     )
 
     admin_kb = InlineKeyboardMarkup(inline_keyboard=[
