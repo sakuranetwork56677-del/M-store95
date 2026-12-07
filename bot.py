@@ -9,7 +9,8 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton, WebAppInfo
 BOT_TOKEN = "9066319615:AAFV9C43SEmgn3u5aaJsGG_RL6Ke_ewOvPQ"
 ADMIN_ID = 8960284092
 CLOUDTIPS_URL = "https://pay.cloudtips.ru/p/4f7a01bd"
-WEBAPP_URL = WEBAPP_URL = "https://github.io"
+WEBAPP_URL = WEBAPP_URL = WEBAPP_URL = "https://" + "sakuranetwork56677-del.github.io" + "/M-store95/store.html"
+
 logging.basicConfig(level=logging.INFO)
 bot = bot = Bot(token=BOT_TOKEN.strip())
 dp = Dispatcher()
