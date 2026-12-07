@@ -12,10 +12,9 @@ CLOUDTIPS_URL = "https://pay.cloudtips.ru/p/4f7a01bd"
 WEBAPP_URL = WEBAPP_URL = WEBAPP_URL = "https://" + "sakuranetwork56677-del.github.io" + "/M-store95/store.html"
 
 logging.basicConfig(level=logging.INFO)
-bot = bot = Bot(token=BOT_TOKEN.strip())
 dp = Dispatcher()
 
-    
+def main_kb():
 
     admin_kb = InlineKeyboardMarkup(inline_keyboard=[
         [
@@ -99,3 +98,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
