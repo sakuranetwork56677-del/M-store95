@@ -9,7 +9,8 @@ def setup_handlers(admin_id: int, cloudtips_url: str, webapp_url: str):
     def main_kb():
         return InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text="🛍 Открыть каталог M-Store95", web_app=WebAppInfo(url=webapp_url))],
-            [InlineKeyboardButton(text="💬 Поддержка", callback_data="support")]
+            [InlineKeyboardButton(text="💬 Поддержка", url="https://" + "t.me" + "/FHM095")]
+
         ])
 
     @router.message(CommandStart())
