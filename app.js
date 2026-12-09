@@ -146,10 +146,12 @@ function tab(p,e){
   document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
   e.classList.add('active');
 }
-function go(c){
-  const u='https://'+'t.me'+'/M95store_bot?start='+encodeURIComponent(c);
-  if(tg&&tg.openTelegramLink){tg.openTelegramLink(u);tg.close();}
-  else window.open(u,'_blank');
+go(c){
+  const u = c === 'Support'
+    ? 'https://' + 't.me' + '/@FHM095
+    : 'https://' + 't.me' + '/M95store_bot?start=' + encodeURIComponent(c);
+  if(tg && tg.openTelegramLink){ tg.openTelegramLink(u); tg.close(); }
+  else window.open(u, '_blank');
 }
 render();
 
