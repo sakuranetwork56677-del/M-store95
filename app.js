@@ -154,3 +154,44 @@ function go(c){
   else window.open(u, '_blank');
 }
 render();
+(function addDocsBlock(){
+  if (document.getElementById('m95-docs-block')) return;
+  const items = [
+    ['Публичная оферта', 'offer'],
+    ['Безопасность платежей и передача данных', 'payments'],
+    ['Политика конфиденциальности', 'privacy'],
+    ['Согласие на получение рекламы', 'ads-consent'],
+    ['Согласие на обработку ПДн для рекламы', 'pd-ads'],
+    ['Контакты и реквизиты', 'contacts']
+  ];
+  const pages = Array.from(document.querySelectorAll('.page'));
+  const target = document.getElementById('p-profile')
+    || pages.find(el => /поддержк|профиль/i.test(el.textContent || ''))
+    || pages[pages.length - 1];
+  if (!target) return;
+
+  const wrap = document.createElement('div');
+  wrap.id = 'm95-docs-block';
+  wrap.style.marginTop = '16px';
+
+  const title = document.createElement('div');
+  title.innerText = 'Документы';
+  title.style.cssText = 'font-size:13px;color:#8e8e93;margin:0 0 8px 4px';
+
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#17171d;border:1px solid #262630;border-radius:14px;overflow:hidden';
+
+  items.forEach(([label, hash], idx) => {
+    const a = document.createElement('a');
+    a.href = 'docs.html#' + hash;
+    a.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:13px 14px;color:#f5f5f7;text-decoration:none;font-size:14px;'
+      + (idx < items.length - 1 ? 'border-bottom:1px solid #262630;' : '');
+    a.innerHTML = '<span>' + label + '</span><span style="color:#8e8e93">›</span>';
+    box.appendChild(a);
+  });
+
+  wrap.appendChild(title);
+  wrap.appendChild(box);
+  target.appendChild(wrap);
+})();
+
