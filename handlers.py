@@ -8,7 +8,7 @@ router = Router()
 def setup_handlers(admin_id: int, cloudtips_url: str, webapp_url: str):
     def main_kb():
         return InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="🛍 Открыть каталог M-Store95", web_app=WebAppInfo(url=webapp_url))],
+            [InlineKeyboardButton(text="🛍 Открыть каталог iMint", web_app=WebAppInfo(url=webapp_url))],
             [InlineKeyboardButton(text="💬 Поддержка", url="https://" + "t.me" + "/FHM095")]
 
         ])
@@ -21,7 +21,7 @@ def setup_handlers(admin_id: int, cloudtips_url: str, webapp_url: str):
                 await message.answer("✍️ Напишите ваш вопрос прямо в этот чат — менеджер скоро ответит вам!")
                 return
             await message.answer(
-                "👋 Добро пожаловать в **M-Store95**!\n\n"
+                "👋 Добро пожаловать в **iMint**!\n\n"
                 "Устанавливайте банковские и зарубежные приложения на iPhone без смены iCloud.\n"
                 "Нажмите кнопку ниже, чтобы открыть каталог 👇",
                 reply_markup=main_kb(),
@@ -77,7 +77,7 @@ def setup_handlers(admin_id: int, cloudtips_url: str, webapp_url: str):
 
         await call.bot.send_message(
             admin_id,
-            f"💰 **Новая оплата в M-Store95!**\n\n"
+            f"💰 **Новая оплата в iMint!**\n\n"
             f"👤 Клиент: {user.full_name} ({uname})\n"
             f"🆔 ID: `{uid}`\n"
             f"📦 Товар: **{item}**\n"
