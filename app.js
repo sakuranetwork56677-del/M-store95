@@ -155,7 +155,8 @@ function go(c){
 }
 render();
 (function addDocsBlock(){
-  if (document.getElementById('m95-docs-block')) return;
+  const old = document.getElementById('m95-docs-block');
+  if (old) old.remove();
   const items = [
     ['Публичная оферта', 'offer'],
     ['Безопасность платежей и передача данных', 'payments'],
@@ -183,7 +184,16 @@ render();
 
   items.forEach(([label, hash], idx) => {
     const a = document.createElement('a');
-    a.href = 'docs.html#' + hash;
+    const fullUrl = new URL('docs.html#' + hash, window.location.href).href;
+    a.href = fullUrl;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.onclick = (e) => {
+      if (tg && tg.openLink) {
+        e.preventDefault();
+        tg.openLink(fullUrl);
+      }
+    };
     a.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:13px 14px;color:#f5f5f7;text-decoration:none;font-size:14px;'
       + (idx < items.length - 1 ? 'border-bottom:1px solid #262630;' : '');
     a.innerHTML = '<span>' + label + '</span><span style="color:#8e8e93">›</span>';
@@ -194,4 +204,3 @@ render();
   wrap.appendChild(box);
   target.appendChild(wrap);
 })();
-
