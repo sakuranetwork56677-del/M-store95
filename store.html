@@ -3,61 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>iMint/title>
-<script src="https://telegram.org"></script>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,sans-serif;background:#0d0d0f;color:#fff;padding:12px 14px 85px;margin:0}
-.seg{display:flex;background:#1c1c1e;border-radius:24px;padding:4px;margin-bottom:12px}
-.seg-btn{flex:1;padding:10px;border:none;border-radius:20px;background:transparent;color:#8e8e93;font-size:14px;font-weight:700}
-.seg-btn.active{background:#fff;color:#000}
-.banner{background:linear-gradient(135deg,#1d5c32,#28a745);border-radius:16px;padding:14px;margin-bottom:12px}
-.search{width:100%;padding:11px 14px;border-radius:14px;border:none;background:#1c1c1e;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
-.bundle{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:18px;padding:14px;margin-bottom:14px}
-.bundle.on{border-color:#30d158;background:#142419}
-.slots{display:flex;gap:8px;align-items:center;margin-top:8px}
-.slot{width:34px;height:34px;border-radius:10px;background:#2c2c2e;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8e8e93}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
-.tab{padding:7px 14px;border-radius:16px;border:none;background:#1c1c1e;color:#aeaeb2;font-size:13px;font-weight:600;white-space:nowrap}
-.tab.active{background:#fff;color:#000}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
-.g-item{text-align:center}
-.g-icon{width:100%;aspect-ratio:1/1;border-radius:20px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;margin-bottom:6px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.g-icon svg{width:58%;height:58%;display:block}
-.g-chk{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#30d158;color:#000;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.g-name{font-size:11px;color:#e5e5ea}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#121214;display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid #2c2c2e;z-index:50}
-.nav-item{text-align:center;font-size:14px;font-weight:700;color:#8e8e93;flex:1;line-height:1.3}
-.nav-item.active{color:#30d158}
-.page{display:none}
-.page.active{display:block}
-.chk{display:none;position:fixed;inset:0;background:#0d0d0f;z-index:100;padding:16px;overflow-y:auto}
-.card{background:#1c1c1e;border-radius:16px;padding:14px;margin-bottom:10px}
-.btn{width:100%;padding:16px;border-radius:16px;border:none;background:#fff;color:#000;font-size:16px;font-weight:800}
-.b-bar{display:none;position:fixed;bottom:75px;left:14px;right:14px;background:#30d158;color:#000;padding:14px;border-radius:16px;font-weight:800;text-align:center;z-index:60}
-.code-card{background:#1c1c1e;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
-.code-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex-shrink:0}
-.code-ico svg{width:60%;height:60%}
+<title>iMint</title>
+<script>
+  document.write('<scr'+'ipt src="https://telegram.' + 'org/js/telegram-web-app.js"></scr'+'ipt>');
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;background:#0d0d0f;color:#f5f5f7;padding:14px 14px 86px}
+  .page{display:none}.page.active{display:block}
+  .hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .brand{font-size:22px;font-weight:800;letter-spacing:-.3px}
+  .seg{display:flex;background:#17171d;border:1px solid #262630;border-radius:12px;padding:3px;margin-bottom:12px}
+  .seg button{flex:1;border:none;background:none;color:#8e8e93;padding:9px;border-radius:9px;font-size:14px;font-weight:600}
+  .seg button.active{background:#262630;color:#fff}
+  .bundle{background:linear-gradient(135deg,#18243d,#17171d);border:1px solid #2b3f66;border-radius:16px;padding:13px;margin-bottom:12px;cursor:pointer}
+  .bundle.on{border-color:#4f8cff}
+  .b-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+  .b-hint{font-size:12px;color:#9cb3e0;margin:4px 0 10px}
+  .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .slot{aspect-ratio:1;border-radius:11px;border:1px dashed #42557a;display:flex;align-items:center;justify-content:center;color:#8e8e93;font-size:18px;font-weight:700;overflow:hidden}
+  #bBar{display:none;width:100%;margin-top:10px;border:none;border-radius:11px;background:#0066ff;color:#fff;padding:11px;font-size:14px;font-weight:700}
+  #q{width:100%;background:#17171d;border:1px solid #262630;border-radius:12px;padding:11px 13px;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
+  .tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+  .tab{flex:0 0 auto;background:#17171d;border:1px solid #262630;color:#b8b8c2;border-radius:10px;padding:7px 12px;font-size:13px;font-weight:600}
+  .tab.active{background:#fff;color:#0d0d0f;border-color:#fff}
+  #grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+  .g-item{display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+  .g-icon{position:relative;width:62px;height:62px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:6px}
+  .g-chk{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#0066ff;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .g-name{font-size:12px;color:#e5e5ea;line-height:1.2}
+  .code-card{display:flex;align-items:center;gap:12px;background:#17171d;border:1px solid #262630;border-radius:14px;padding:12px;margin-bottom:10px;cursor:pointer}
+  .code-ico{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+  .card{background:#17171d;border:1px solid #262630;border-radius:14px;padding:14px;margin-bottom:12px}
+  .btn{width:100%;border:none;border-radius:12px;background:#0066ff;color:#fff;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:#121217;border-top:1px solid #262630;display:flex;padding:8px 6px 12px}
+  .nav-item{flex:1;text-align:center;color:#8e8e93;font-size:11px;font-weight:600;cursor:pointer}
+  .nav-item.active{color:#fff}
+  .nav-item b{display:block;font-size:18px;margin-bottom:2px}
+  #chk{display:none;position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:20;padding:18px}
+  .sheet{position:absolute;left:12px;right:12px;bottom:16px;background:#17171d;border:1px solid #2d2d38;border-radius:18px;padding:16px}
 </style>
 </head>
 <body>
-<div id="p-cat" class="page active">
-  <div class="seg"><button class="seg-btn" id="sC" onclick="setSec('codes')">Коды</button><button class="seg-btn active" id="sA" onclick="setSec('apps')">Приложения</button></div>
-  <div class="banner" onclick="alert('Вход строго через App Store -> Контент и покупки. Из iCloud выходить НЕ нужно!')"><b style="font-size:14px">▶ Как установить приложение</b><div style="font-size:12px;color:#d4f5dd">Вход только в «Контент и покупки», iCloud не трогаем</div></div>
-  <input type="text" class="search" id="q" placeholder="🔍 Найти приложение" oninput="render()">
-  <div class="bundle" id="bBox" onclick="togB()">
-    <div style="display:flex;justify-content:space-between"><b>5 любых приложений</b><span style="color:#30d158;font-weight:700">-50%</span></div>
-    <div class="slots"><div class="slot" id="sl0">+</div><div class="slot" id="sl1">+</div><div class="slot" id="sl2">+</div><div class="slot" id="sl3">+</div><div class="slot" id="sl4">+</div><div style="margin-left:auto;text-align:right"><div style="font-size:12px;color:#8e8e93;text-decoration:line-through">3 950 ₽</div><b style="font-size:18px" id="bPriceLbl">1 990 ₽</b></div></div>
-    <div style="font-size:12px;color:#8e8e93;margin-top:6px" id="bHint">● Нажми, чтобы включить</div>
+  <div id="p-catalog" class="page active">
+    <div class="hdr">
+      <div class="brand">iMint</div>
+      <div style="font-size:12px;color:#8e8e93">iPhone / iPad</div>
+    </div>
+
+    <div class="seg">
+      <button id="sA" class="active" onclick="setSec('apps')">Приложения</button>
+      <button id="sC" onclick="setSec('codes')">Коды и подписки</button>
+    </div>
+
+    <div id="bBox" class="bundle" onclick="togB()">
+      <div class="b-top">
+        <span>Набор до 5 приложений</span>
+        <span id="bPriceLbl">1499 ₽</span>
+      </div>
+      <div id="bHint" class="b-hint">● Нажмите, чтобы собрать свой набор</div>
+      <div class="slots">
+        <div id="sl0" class="slot">+</div>
+        <div id="sl1" class="slot">+</div>
+        <div id="sl2" class="slot">+</div>
+        <div id="sl3" class="slot">+</div>
+        <div id="sl4" class="slot">+</div>
+      </div>
+      <button id="bBar" onclick="event.stopPropagation();openB()">Оформить набор</button>
+    </div>
+
+    <input id="q" type="search" placeholder="Поиск приложения..." oninput="render()">
+
+    <div id="tabs" class="tabs">
+      <button class="tab active" onclick="setCat('all',this)">Все</button>
+      <button class="tab" onclick="setCat('bank',this)">Банки</button>
+      <button class="tab" onclick="setCat('ai',this)">Нейросети</button>
+      <button class="tab" onclick="setCat('msg',this)">Общение</button>
+      <button class="tab" onclick="setCat('srv',this)">Сервисы</button>
+    </div>
+
+    <div id="grid"></div>
   </div>
-  <div class="tabs" id="tabs"><button class="tab active" onclick="setCat('all',this)">Все</button><button class="tab" onclick="setCat('bank',this)">Банки</button><button class="tab" onclick="setCat('msg',this)">Общение</button><button class="tab" onclick="setCat('ai',this)">AI</button><button class="tab" onclick="setCat('srv',this)">Сервисы</button></div>
-  <div class="grid" id="grid"></div>
-</div>
-<div id="p-ord" class="page"><h2>Мои заказы</h2><div class="card">Данные для входа придут в чат с ботом после оплаты.</div></div>
-<div id="p-ref" class="page"><h2>Рефералы</h2><div class="card">Делитесь ссылкой на @iMint друзьями.</div></div>
-<div id="p-prof" class="page"><h2>Профиль</h2><div class="card"><button class="btn" onclick="go('Support')">Написать в поддержку</button></div></div>
-<div class="b-bar" id="bBar" onclick="openB()"></div>
-<div class="nav"><div class="nav-item active" onclick="tab('cat',this)">⊞<br>Каталог</div><div class="nav-item" onclick="tab('ord',this)">🧾<br>Заказы</div><div class="nav-item" onclick="tab('ref',this)">🎁<br>Рефералы</div><div class="nav-item" onclick="tab('prof',this)">👤<br>Профиль</div></div>
-<div class="chk" id="chk"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 id="cT" style="margin:0">Оформление</h2><button onclick="document.getElementById('chk').style.display='none'" style="width:34px;height:34px;border-radius:50%;background:#1c1c1e;border:none;color:#fff;font-size:18px">✕</button></div><div class="card"><b>📱 Нужна iOS 16.0 или новее</b><p style="font-size:12px;color:#8e8e93;margin:4px 0 0">Вход строго через «Контент и покупки» в App Store.</p></div><div class="card" id="cIt"></div><div class="card" style="display:flex;justify-content:space-between;align-items:center"><b>К оплате</b><b style="font-size:24px" id="cSum"></b></div><button class="btn" id="cBtn">Оплатить</button></div>
-<script src="app.js?v=2"></script>
+
+  <div id="p-profile" class="page">
+    <div class="hdr"><div class="brand">Профиль</div></div>
+    <div class="card">
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px">Поддержка iMint</div>
+      <div style="font-size:13px;color:#8e8e93;margin-bottom:12px">Поможем с выбором, оплатой и установкой приложений</div>
+      <button class="btn" onclick="go('Support')">Написать в поддержку</button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-item active" onclick="tab('catalog',this)"><b>🛍</b>Каталог</div>
+    <div class="nav-item" onclick="tab('profile',this)"><b>👤</b>Профиль</div>
+  </div>
+
+  <div id="chk" onclick="if(event.target===this)this.style.display='none'">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <b id="cT" style="font-size:17px">Заказ</b>
+        <button onclick="document.getElementById('chk').style.display='none'" style="background:none;border:none;color:#8e8e93;font-size:20px">✕</button>
+      </div>
+      <div id="cIt" style="font-size:14px;color:#e5e5ea;margin-bottom:12px"></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-size:15px">
+        <span style="color:#8e8e93">Итого</span>
+        <b id="cSum">490 ₽</b>
+      </div>
+      <button id="cBtn" class="btn">Оплатить →</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
 </body>
 </html>
+2
